@@ -564,8 +564,8 @@ export const services = [
     icon: 'server',
     short: 'Take websites and applications live — domain, DNS, SSL, hosting, email, backups, monitoring and migration.',
     seo: {
-      title: 'Website & App Deployment and Hosting Support | Benzo',
-      description: 'Benzo deploys websites and applications to production — domain, DNS, SSL, hosting, database, email, backups, monitoring — and migrates projects between hosting providers.'
+      title: 'Website & App Deployment Services | Hosting, SSL & Servers | Benzo',
+      description: 'Deploy websites and applications with Benzo. We handle hosting, servers, domains, DNS, SSL, databases, backups, monitoring and production migrations.'
     },
     eyebrow: 'Deployment & Hosting',
     h1: 'From finished project to reliable, public production.',

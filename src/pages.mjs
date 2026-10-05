@@ -9,6 +9,7 @@ import { projects, workNote } from './content/work.mjs';
 import { locations } from './content/locations.mjs';
 import { categories } from './content/insights.mjs';
 import { mock } from './mockups.mjs';
+import { deploymentPage, deploymentFaqs } from './deployment-page.mjs';
 
 const fmtDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const out = [];
@@ -130,7 +131,9 @@ const ctaTitles = {
 };
 for (const s of services) {
   const related = s.related.map((r) => services.find((x) => x.slug === r));
-  const body = pageHero({
+  const custom = s.slug === 'deployment-hosting';
+  const faqList = custom ? deploymentFaqs : s.faqs;
+  const body = custom ? deploymentPage({ s, related }) : pageHero({
     eyebrow: s.eyebrow, h1: esc(s.h1), lead: esc(s.lead),
     actions: btn(s.cta.label, s.cta.href) + btn('Get a Free Consultation', '/contact/?topic=consultation', 'secondary')
   }) + renderBlocks(s.sections) +
@@ -140,7 +143,7 @@ for (const s of services) {
   add(`/services/${s.slug}/`, page({
     path: `/services/${s.slug}/`, title: s.seo.title, description: s.seo.description,
     crumbs: [{ name: 'Services', href: '/services/' }, { name: s.name, href: `/services/${s.slug}/` }],
-    schema: [{ '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.seo.description, url: abs(`/services/${s.slug}/`), provider: { '@id': abs('/#organization') }, areaServed: ['India'], serviceType: s.name }, faqSchema(s.faqs)],
+    schema: [{ '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.seo.description, url: abs(`/services/${s.slug}/`), provider: { '@id': abs('/#organization') }, areaServed: ['India'], serviceType: s.name, ...(custom ? { hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Deployment and hosting services', itemListElement: ['Website and application deployment', 'Hosting and server setup', 'Domain, DNS and SSL configuration', 'Database deployment', 'Backups and monitoring setup', 'Website and hosting migration'].map((n) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n } })) } } : {}) }, faqSchema(faqList)],
     body
   }));
 }
