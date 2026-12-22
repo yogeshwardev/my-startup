@@ -33,7 +33,7 @@ Replace `assets/img/og-image.png` (1200×630) if you want a different social-sha
 
 ## 3D
 
-The home page scene is `src/3d/story.js`, the title area of inner pages is `src/3d/mark3d.js`, the flowing silk is `src/3d/silk.js`, the shared camera, mirror floor and glow are in `src/3d/stage.js`, and the demo product screens are drawn in `src/3d/screens.js` (three.js). The site serves the bundled copy, `assets/js/mark3d.js`, so a normal `node build.mjs` needs nothing extra. After editing the source, rebuild it with `src/3d/bundle.mjs` (instructions at the top of that file).
+The home page scene is `src/3d/story.js`, the title area of inner pages is `src/3d/mark3d.js`, the shared studio backdrop and polished floor are in `src/3d/stage.js`, and the demo product screens are drawn in `src/3d/screens.js` (three.js). The site serves the bundled copy, `assets/js/mark3d.js`, so a normal `node build.mjs` needs nothing extra. After editing the source, rebuild it with `src/3d/bundle.mjs` (instructions at the top of that file).
 
 When CSS or JS changes, also change `assetVersion` in `src/config.mjs`.
 

@@ -11,7 +11,7 @@ const telHref = () => `tel:+${site.phone.replace(/\D/g, '')}`;
 
 /* ---------- brand ---------- */
 export const logoImg = (light = true) => `<img class="logo__img" src="/assets/img/${light ? 'logo-light' : 'logo'}.png" alt="Benzo" width="134" height="38">`;
-export const logo = (href = '/') => `<a class="logo" href="${href}" aria-label="Benzo — home">${logoImg()}</a>`;
+export const logo = (href = '/') => `<a class="logo" href="${href}" aria-label="Benzo home">${logoImg()}</a>`;
 
 /* ---------- navigation ---------- */
 const svc = (slug) => services.find((s) => s.slug === slug);
@@ -87,7 +87,7 @@ function footer() {
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand">
-        <a class="logo logo--light" href="/" aria-label="Benzo — home">${logoImg()}</a>
+        <a class="logo logo--light" href="/" aria-label="Benzo home">${logoImg()}</a>
         <p>Benzo builds digital products, fixes technical problems, improves existing systems and helps businesses move from ideas to reliable working solutions.</p>
         <div class="footer__social">${socials}</div>
       </div>
@@ -175,7 +175,7 @@ export function page({ path, title, description, crumbs = [], schema = [], body,
 <meta property="og:image" content="${ogImage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Benzo — digital products, software and technical solutions">
+<meta property="og:image:alt" content="Benzo: digital products, software and technical solutions">
 ${articleMeta}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
@@ -184,7 +184,7 @@ ${articleMeta}
 <script>document.documentElement.className+=' js'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/css/styles.css?v=${site.assetVersion}">
 ${ld}
 </head>
@@ -279,7 +279,7 @@ export function enquiryForm({ id = 'enquiry' } = {}) {
   </div>
   <div class="form__foot">
     <button class="btn btn--primary btn--lg" type="submit">Request a Consultation</button>
-    <p class="form__note">No account needed. We use your details only to respond to your enquiry — see our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+    <p class="form__note">No account needed. We use your details only to respond to your enquiry. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
   </div>
   <div class="form__status" role="status" aria-live="polite" hidden></div>
 </form>`;

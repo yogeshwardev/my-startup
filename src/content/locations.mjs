@@ -7,16 +7,16 @@ export const locations = [
     service: 'Website Development',
     seo: {
       title: 'Website Development in Chennai | Benzo',
-      description: 'Benzo designs fast, mobile-friendly, SEO-ready websites for Chennai businesses — clinics, schools, real-estate firms, manufacturers, shops and startups.'
+      description: 'Benzo designs fast, mobile-friendly, SEO-ready websites for Chennai businesses: clinics, schools, real-estate firms, manufacturers, shops and startups.'
     },
     h1: 'Website development for Chennai businesses.',
-    lead: 'Chennai is a city of very different businesses — IT firms on OMR, manufacturers around Ambattur and Sriperumbudur, clinics in Anna Nagar, retailers in T. Nagar. Benzo builds websites that suit the way each of them wins customers.',
+    lead: 'Chennai is a city of very different businesses: IT firms on OMR, manufacturers around Ambattur and Sriperumbudur, clinics in Anna Nagar, retailers in T. Nagar. Benzo builds websites that suit the way each of them wins customers.',
     ctaService: 'Website',
     intro: {
       title: 'What a Chennai business website has to do',
       body: [
         'Most Chennai customers research on a phone before they call or visit. They compare options quickly, often by neighbourhood, and they judge a business by how clear and trustworthy its website is on a small screen.',
-        'That makes three things matter most: a fast, clean mobile experience, clear information about where you are and what you offer, and a very easy way to reach you — a call button, a WhatsApp link or a short enquiry form.'
+        'That makes three things matter most: a fast, clean mobile experience, clear information about where you are and what you offer, and a very easy way to reach you, such as a call button, a WhatsApp link or a short enquiry form.'
       ]
     },
     blocks: [
@@ -33,7 +33,7 @@ export const locations = [
       },
       {
         title: 'Writing for a bilingual audience',
-        text: 'Many Chennai businesses serve customers who read in both English and Tamil. Where it helps, we structure sites so key pages can be offered in both languages — with proper language tagging so search engines show the right version to the right visitor.'
+        text: 'Many Chennai businesses serve customers who read in both English and Tamil. Where it helps, we structure sites so key pages can be offered in both languages, with proper language tagging so search engines show the right version to the right visitor.'
       }
     ],
     areasTitle: 'Chennai areas we regularly work with',
@@ -69,7 +69,7 @@ export const locations = [
         title: 'App ideas we often see in Chennai',
         items: [
           ['Field-staff and service-team apps', 'Job assignment, check-in, photo and report capture for installation, maintenance and sales teams working across the city.'],
-          ['Appointment and booking apps', 'For clinics, salons, coaching centres and consultants — with reminders that cut missed visits.'],
+          ['Appointment and booking apps', 'For clinics, salons, coaching centres and consultants, with reminders that cut missed visits.'],
           ['Customer ordering and loyalty apps', 'For restaurants, retailers and local brands that want repeat customers.'],
           ['Education apps', 'Lessons, assessments, attendance and parent communication for institutes and tutors.'],
           ['Startup first releases', 'A focused first version to test with real users before larger investment.']
@@ -96,10 +96,10 @@ export const locations = [
     service: 'Software Development',
     seo: {
       title: 'Custom Software Development in Chennai | Benzo',
-      description: 'Custom business software for Chennai companies — management systems, dashboards, CRMs, inventory and workflow tools built around how your business actually works.'
+      description: 'Custom business software for Chennai companies: management systems, dashboards, CRMs, inventory and workflow tools built around how your business actually works.'
     },
     h1: 'Custom software development in Chennai.',
-    lead: 'Chennai’s businesses — from small manufacturers and trading firms to schools and growing service companies — often outgrow spreadsheets before they can justify enterprise software. Benzo builds the practical middle: systems that fit your process.',
+    lead: 'Chennai’s businesses, from small manufacturers and trading firms to schools and growing service companies, often outgrow spreadsheets before they can justify enterprise software. Benzo builds the practical middle: systems that fit your process.',
     ctaService: 'Web Application',
     intro: {
       title: 'The gap between spreadsheets and enterprise software',
@@ -122,7 +122,7 @@ export const locations = [
       },
       {
         title: 'Around the Chennai manufacturing belt',
-        text: 'Companies near Ambattur, Guindy, Oragadam and Sriperumbudur often need tools that connect the office with the shop floor and with suppliers. We design for how those teams really work — practical screens, clear permissions, and reports that your accounts team can use.'
+        text: 'Companies near Ambattur, Guindy, Oragadam and Sriperumbudur often need tools that connect the office with the shop floor and with suppliers. We design for how those teams work: practical screens, clear permissions, and reports that your accounts team can use.'
       }
     ],
     areasTitle: 'Business districts we serve',
@@ -141,10 +141,10 @@ export const locations = [
     service: 'Website Development',
     seo: {
       title: 'Website Development in Tamil Nadu | Benzo',
-      description: 'Websites for businesses across Tamil Nadu — Coimbatore, Madurai, Tiruchirappalli, Salem, Tirunelveli, Tirupur and more — built for local search and mobile visitors.'
+      description: 'Websites for businesses across Tamil Nadu, including Coimbatore, Madurai, Tiruchirappalli, Salem, Tirunelveli and Tirupur, built for local search and mobile visitors.'
     },
     h1: 'Website development for businesses across Tamil Nadu.',
-    lead: 'Tamil Nadu’s economy is wonderfully varied — textiles in Tirupur and Erode, engineering in Coimbatore, temple tourism in Madurai and Thanjavur, education in Tiruchirappalli, agri-business across the delta. Benzo builds websites suited to each.',
+    lead: 'Tamil Nadu’s economy is varied: textiles in Tirupur and Erode, engineering in Coimbatore, temple tourism in Madurai and Thanjavur, education in Tiruchirappalli, agri-business across the delta. Benzo builds websites suited to each.',
     ctaService: 'Website',
     intro: {
       title: 'Serving businesses wherever they are in the state',
@@ -171,7 +171,7 @@ export const locations = [
     ],
     areasTitle: 'Cities and towns we serve',
     areas: ['Coimbatore', 'Madurai', 'Tiruchirappalli', 'Salem', 'Tirunelveli', 'Tirupur', 'Erode', 'Vellore', 'Thanjavur', 'Hosur', 'Kanchipuram', 'Nagercoil'],
-    localSeo: 'For multi-location businesses, we build separate pages for each town only where each has real, distinct information — branch details, local services and genuine local questions — rather than near-identical pages.',
+    localSeo: 'For multi-location businesses, we build separate pages for each town only where each has its own information, such as branch details, local services and local questions.',
     faqs: [
       ['Do you work outside Chennai?', 'Yes. We work with businesses across Tamil Nadu, mostly remotely, with visits arranged when a project calls for them.'],
       ['Can you build a site with Tamil content?', 'Yes. We can plan a bilingual structure and make sure Tamil text displays well on all devices.'],

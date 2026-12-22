@@ -1,6 +1,6 @@
 /* The product screens shown on the 3D devices and in the project cards, drawn in code (1280 x 800; phone 600 x 1240).
    They are Benzo's own demo concepts, not client work. */
-const H = '"Plus Jakarta Sans", "Segoe UI", sans-serif';
+const H = '"Archivo", "Segoe UI", sans-serif';
 const B = 'Inter, "Segoe UI", sans-serif';
 
 function kit(g) {
@@ -116,4 +116,4 @@ export function paint(name) {
   draw[name](c.getContext('2d'));
   return c;
 }
-export const fontsReady = () => (document.fonts ? Promise.race([Promise.all(['700 40px "Plus Jakarta Sans"', '500 20px Inter', '600 20px Inter'].map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 2500))]).catch(() => {}) : Promise.resolve());
+export const fontsReady = () => (document.fonts ? Promise.race([Promise.all(['700 40px "Archivo"', '500 20px Archivo', '600 20px Archivo'].map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 2500))]).catch(() => {}) : Promise.resolve());

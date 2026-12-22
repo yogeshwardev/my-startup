@@ -9,7 +9,7 @@ export const articles = [
     category: 'Website Development',
     date: '2026-09-02',
     read: 5,
-    description: 'Social media pages are useful, but a website does things they cannot. Here is what a small business gains from having one — and what a simple one needs.',
+    description: 'Social media pages are useful, but a website does things they cannot. Here is what a small business gains from having one, and what a simple one needs.',
     related: ['what-a-professional-business-website-should-include', 'how-to-improve-local-business-visibility-online'],
     body: `
 Many small businesses start with a social media page or a messaging number, and for a while that is enough. But at some point a website stops being optional. Here is why.
@@ -24,7 +24,7 @@ Even customers who hear about you through a friend usually search for your name 
 
 ## It works while you are closed
 
-A good website answers the questions customers ask most — prices approach, location, hours, services — at any time of day, and gives them an easy way to enquire or book.
+A good website answers the questions customers ask most (pricing approach, location, hours, services) at any time of day, and gives them an easy way to enquire or book.
 
 ## It helps you appear in search
 
@@ -43,9 +43,9 @@ You do not need a large or expensive site. A focused one usually covers:
 
 ## When you might not need one yet
 
-If you are testing an idea, or you only sell to a handful of existing contacts, a simple page may be enough for now. The point is to match the site to your stage — and to let it grow with you.
+If you are testing an idea, or you only sell to a handful of existing contacts, a simple page may be enough for now. The point is to match the site to your stage and to let it grow with you.
 
-If you are unsure what would suit your business, [talk to us](/contact/). We will tell you honestly what you need and what you can skip.
+If you are unsure what would suit your business, [talk to us](/contact/). We will tell you what you need and what you can skip.
 `
   },
   {
@@ -84,7 +84,7 @@ If the answer to most is yes, you are describing a web application.
 
 ## Many businesses need both
 
-A common pattern is a public website that attracts and informs customers, connected to an application that handles the work behind it — bookings, enquiries, records, reports. They can share branding and data so the experience feels like one product.
+A common pattern is a public website that attracts and informs customers, connected to an application that handles the work behind it: bookings, enquiries, records and reports. They can share branding and data so the experience feels like one product.
 
 ## Why it matters for cost
 
@@ -92,7 +92,7 @@ A web application involves more planning, security and testing than an informati
 
 ## Not sure which you need?
 
-Describe the process you want to improve. We will recommend the simplest solution that does the job — [start with a conversation](/contact/).
+Describe the process you want to improve. We will recommend the simplest solution that does the job. [Start with a conversation](/contact/).
 `
   },
   {
@@ -164,7 +164,7 @@ Fill out every field: services, hours, photographs, website address and a short,
 
 ## Make your website say where you are and what you do
 
-Your pages should clearly state your services and the areas you serve, in natural language. A visitor — and a search engine — should not have to guess.
+Your pages should clearly state your services and the areas you serve, in natural language. A visitor (or a search engine) should not have to guess.
 
 ## Create useful pages for your service areas
 
@@ -251,7 +251,7 @@ One page or clear section per main service, in plain language, covering what is 
 
 ## 3. Proof that you are credible
 
-Real examples of your work, real client names or quotes where you have permission, certifications, years in business. Use only what is true — fabricated claims destroy trust.
+Real examples of your work, real client names or quotes where you have permission, certifications, years in business. Use only what is true. Fabricated claims destroy trust.
 
 ## 4. About information
 
@@ -313,7 +313,7 @@ Look at the tasks your team repeats daily or weekly. Typical examples:
 
 ## Everyday examples
 
-**New enquiries.** A form submission is saved to a list, the customer gets an instant acknowledgement, and the right person is notified — no copying needed.
+**New enquiries.** A form submission is saved to a list, the customer gets an instant acknowledgement, and the right person is notified without any copying.
 
 **Appointment reminders.** Customers receive an automatic message the day before. Fewer people forget, and nobody on your team has to send them.
 
@@ -363,7 +363,7 @@ The form works, but the email never reaches you. This is the most common cause. 
 
 ## 2. Wrong destination address
 
-The form may be sending to an old or mistyped email address — often after a staff change or domain move.
+The form may be sending to an old or mistyped email address, often after a staff change or domain move.
 
 ## 3. Spam protection that is too strict
 
@@ -394,7 +394,7 @@ A form may work on a computer but be difficult or impossible to complete on a ph
 
 ## Fixing it
 
-The right fix depends on the cause. If you suspect your forms are failing, our team can find the cause and repair it — see [website and app fixing](/services/website-fixing/).
+The right fix depends on the cause. If you suspect your forms are failing, our team can find the cause and repair it. See [website and app fixing](/services/website-fixing/).
 `
   },
   {
@@ -403,10 +403,10 @@ The right fix depends on the cause. If you suspect your forms are failing, our t
     category: 'Mobile Apps',
     date: '2026-10-04',
     read: 6,
-    description: 'An honest guide to the questions worth answering before you invest in a mobile app.',
+    description: 'A guide to the questions worth answering before you invest in a mobile app.',
     related: ['website-vs-web-application', 'how-business-automation-can-save-time'],
     body: `
-A mobile app can be a powerful addition to a business — or an expensive disappointment. These questions help you tell the difference.
+A mobile app can be a powerful addition to a business or an expensive disappointment. These questions help you tell the difference.
 
 ## 1. What problem does the app solve?
 
@@ -418,7 +418,7 @@ Many needs are met well by a good mobile website or web application, which can b
 
 ## 3. Who will use it, and how often?
 
-An app people open daily — staff tools, regular bookings — justifies more investment than something used once a year.
+An app people open daily, such as a staff tool or booking app, justifies more investment than something used once a year.
 
 ## 4. What is the smallest useful first version?
 
@@ -442,7 +442,7 @@ Costs depend on features, platforms, design and integration. A clear scope leads
 
 ## A sensible way to start
 
-Write down who the users are, the three things the app must do and what success looks like. Then talk it through with a developer who will give you honest advice, including if an app is not the answer. [Start a conversation](/contact/) or read about our [mobile app services](/services/mobile-apps/).
+Write down who the users are, the three things the app must do and what success looks like. Then talk it through with a developer who will advise you plainly, including if an app is not the answer. [Start a conversation](/contact/) or read about our [mobile app services](/services/mobile-apps/).
 `
   }
 ];

@@ -65,7 +65,7 @@ export const deploymentFaqs = [
   ['Can you configure a database?', 'Yes. We set up, secure and connect the database your application needs, and configure backups for it.'],
   ['Can you configure business email?', 'Yes. We set up professional email on your domain and configure the DNS records that help your messages reach inboxes.'],
   ['Can you deploy Docker applications?', 'Yes. We can deploy Dockerised applications on a server or suitable platform and configure them for production.'],
-  ['Can you fix a deployment that is already failing?', 'Yes. Send us the details and any error messages. We diagnose where the deployment is failing and correct it, or tell you honestly what needs to change.'],
+  ['Can you fix a deployment that is already failing?', 'Yes. Send us the details and any error messages. We diagnose where the deployment is failing and correct it, or tell you what needs to change.'],
   ['Will my website go offline during a migration?', 'Migrations are planned to keep downtime to a minimum, and we tell you in advance about any expected interruption. We do not promise zero downtime in every case.'],
   ['What information do you need before deployment?', 'Typically the project code or its location, where you want it hosted, your domain name and who manages it, any database or third-party services it uses, and details of any email you need. We guide you through collecting this.'],
   ['How long does deployment normally take?', 'It depends on the complexity of the project, the number of services involved and whether a migration is included. After reviewing what you have, we give you a realistic timeline rather than a fixed promise.']

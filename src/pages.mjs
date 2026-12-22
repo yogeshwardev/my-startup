@@ -15,7 +15,7 @@ const out = [];
 const add = (path, html) => out.push({ path, html });
 
 // Demo screens are drawn in src/3d/screens.js and exported to assets/img/work/.
-const shot = (p) => `<img class="mock" src="/assets/img/work/${p.mock}.webp" alt="${esc(p.name)} — demo screen" width="1280" height="800" loading="lazy">`;
+const shot = (p) => `<img class="mock" src="/assets/img/work/${p.mock}.webp" alt="${esc(p.name)}, demo screen" width="1280" height="800" loading="lazy">`;
 
 const projectCard = (p) => `<a class="project reveal" href="/work/${p.slug}/">
   <div class="project__visual">${shot(p)}</div>
@@ -28,52 +28,52 @@ const serviceCards = (list, opts = {}) => cards(list.map((s) => ({ icon: s.icon,
 {
   const link = (slug) => { const v = services.find((x) => x.slug === slug); return `<li><a href="/services/${slug}/">${esc(v.name)}${icon('arrow')}</a></li>`; };
   const moment = (word, title, text, slugs, extra = '') => `<div class="story__panel"><div class="container"><div class="story__text">
-      <h2><span>${word}</span> ${title}</h2><p>${text}</p>${extra}<ul class="story__links">${slugs.map(link).join('')}</ul></div></div></div>`;
+      <h2>${word} ${title}</h2><p>${text}</p>${extra}<ul class="story__links">${slugs.map(link).join('')}</ul></div></div></div>`;
 
   // Without JavaScript, WebGL or motion this reads as a normal hero followed by four sections.
   const hero = `<section class="story" aria-label="What Benzo does">
   <div class="story__stage mark3d" data-mark3d="story"><noscript><img src="/assets/img/logo-mark-light.png" alt="" width="515" height="625"></noscript></div>
   <div class="story__panels">
-    <div class="story__panel story__panel--hero hero"><div class="container"><div class="story__text hero__text">
-      <h1><span>Build.</span> <span>Improve.</span> <span>Fix.</span> <span class="accent">Scale.</span></h1>
-      <p class="lead">Benzo creates websites, applications, business systems and automation solutions — and helps fix, improve and maintain the digital products you already use.</p>
+    <div class="story__panel story__panel--hero hero is-on"><div class="container"><div class="story__text hero__text">
+      <h1>Build. Improve. Fix.&nbsp;Scale.</h1>
+      <p class="lead">Benzo designs and builds websites, apps and business software. We also repair, improve and maintain the ones you already have.</p>
       <div class="btn-row">${btn('Start a Project', '/contact/')}${btn('Get a Free Consultation', '/contact/?topic=consultation', 'secondary')}</div>
     </div></div></div>
-    ${moment('Build', 'something new.', 'A website that brings enquiries. An app your customers open. A system that replaces the spreadsheet.', ['web-development', 'web-applications', 'mobile-apps', 'business-automation', 'ai-solutions'])}
-    ${moment('Improve', 'what you have.', 'Keep your business name and your content. Lose the slow, dated site that customers leave.', ['website-redesign', 'performance-optimization', 'seo', 'local-business-seo'])}
-    ${moment('Fix', 'what is broken.', 'Payments failing, forms not sending, pages down, a developer who disappeared. We find the cause and repair it, often without a rebuild.', ['website-fixing', 'security-improvements'], `<div class="btn-row">${btn('Tell Us What’s Broken', '/contact/?service=Existing%20Website%20Fix')}</div>`)}
-    ${moment('Scale', 'with support.', 'We put it live, back it up, watch it and keep improving it as your business grows.', ['deployment-hosting', 'maintenance'], `<div class="btn-row">${btn('Explore all services', '/services/', 'secondary')}</div>`)}
+    ${moment('Build', 'something new', 'Business websites, customer and staff apps, and internal systems that take over from spreadsheets and paper.', ['web-development', 'web-applications', 'mobile-apps', 'business-automation', 'ai-solutions'])}
+    ${moment('Improve', 'what you have', 'We redesign dated websites, make slow ones faster and help customers find you in search, while keeping the content that already works.', ['website-redesign', 'performance-optimization', 'seo', 'local-business-seo'])}
+    ${moment('Fix', 'what is broken', 'Failed payments, forms that do not send, pages that are down, projects left unfinished. We find the cause and repair it, often without a rebuild.', ['website-fixing', 'security-improvements'], `<div class="btn-row">${btn('Tell Us What’s Broken', '/contact/?service=Existing%20Website%20Fix')}</div>`)}
+    ${moment('Scale', 'with support', 'We handle launch, hosting, backups, monitoring and updates, then keep improving the product as your business grows.', ['deployment-hosting', 'maintenance'], `<div class="btn-row">${btn('Explore all services', '/services/', 'secondary')}</div>`)}
   </div>
 </section>`;
 
   const engage = section(
-    sectionHead({ title: 'Three ways to work with us' }) +
+    sectionHead({ title: 'Ways to work with us' }) +
     `<div class="grid grid--3 engage">${[
       ['01', 'Project delivery', 'A new website, application or system built to an agreed scope, timeline and quote.', 'Best when you know what you need built.', ['Written scope and quote before work starts', 'Design approval before development', 'Tested release and launch support']],
       ['02', 'Fix & improve', 'A focused engagement to diagnose and repair, or upgrade, something that already exists.', 'Best when something is broken, slow or unfinished.', ['Inspection and written findings', 'Clear plan for the repair or upgrade', 'Fix verified with you before sign-off']],
       ['03', 'Ongoing care', 'A recurring plan covering updates, backups, monitoring, content changes and support.', 'Best once your product is live and your business relies on it.', ['Regular updates, backups and checks', 'Support for issues and small changes', 'Plans scaled to how critical the system is']]
-    ].map(([n, t, d, b, pts]) => `<article class="engage__item reveal"><span class="engage__n">${n}</span><h3>${t}</h3><p>${d}</p><p class="engage__best">${b}</p>${checks(pts, 1)}</article>`).join('')}</div>` +
+    ].map(([n, t, d, b, pts]) => `<article class="engage__item reveal"><h3>${t}</h3><p>${d}</p><p class="engage__best">${b}</p>${checks(pts, 1)}</article>`).join('')}</div>` +
     `<p class="center-link"><a class="btn btn--secondary" href="/contact/">Discuss the right option for you</a></p>`, { cls: 'home-engage' });
 
-  const processSec = section(sectionHead({ title: 'What happens after you call' }) + steps(process), { id: 'process', cls: 'home-process' });
+  const processSec = section(sectionHead({ title: 'How a project runs' }) + steps(process), { id: 'process', cls: 'home-process' });
 
   const industriesSec = section(
-    `<h2 class="home-industries__title">Built around your industry</h2><ul class="home-industries">${industries.map((i) => `<li><a href="/industries/#${i.slug}">${esc(i.name)}</a></li>`).join('')}</ul>`);
+    `<h2 class="home-industries__title">Industries we build for</h2><ul class="home-industries">${industries.map((i) => `<li><a href="/industries/#${i.slug}">${esc(i.name)}</a></li>`).join('')}</ul>`);
 
   const workSec = section(
-    sectionHead({ title: 'What it could look like for you', intro: workNote, light: true }) +
+    sectionHead({ title: 'Demonstration projects', intro: workNote, light: true }) +
     `<div class="grid grid--2 projects">${projects.slice(0, 4).map(projectCard).join('')}</div>`, { cls: 'home-work' });
 
-  const faqSec = section(sectionHead({ title: 'Questions businesses ask us' }) + faqBlock(faqs.general), { id: 'faq', cls: 'home-faq' });
+  const faqSec = section(sectionHead({ title: 'Common questions' }) + faqBlock(faqs.general), { id: 'faq', cls: 'home-faq' });
 
   const contact = section(`<div class="split split--wide">
-    <div>${sectionHead({ title: 'Let’s Discuss Your Project', intro: 'Tell us about your idea or your problem. You will hear back from a real person, with honest advice on the best next step.' })}${contactCards()}</div>
+    <div>${sectionHead({ title: 'Let’s Discuss Your Project', intro: 'Tell us about your idea or your problem. We will reply with advice and a clear next step.' })}${contactCards()}</div>
     <div class="panel panel--form">${enquiryForm({ id: 'enquiry-home' })}</div></div>`, { tone: 'soft', id: 'contact' });
 
   add('/', page({
     path: '/',
     title: 'Benzo | Websites, Apps, Software & Technical Solutions',
-    description: 'Benzo builds websites, web and mobile apps, business software and automation — and fixes, improves, deploys and maintains the digital products you already use.',
+    description: 'Benzo builds websites, web and mobile apps, business software and automation, and fixes, improves, deploys and maintains the digital products you already use.',
     schema: [orgSchema(), websiteSchema(), faqSchema(faqs.general)],
     body: hero + workSec + engage + processSec + industriesSec + testimonialsBlock() + faqSec + contact
   }));
@@ -87,7 +87,7 @@ const serviceCards = (list, opts = {}) => cards(list.map((s) => ({ icon: s.icon,
     actions: btn('Start a Project', '/contact/') + btn('Get a Free Consultation', '/contact/?topic=consultation', 'secondary')
   }) + groups.map((g, i) => section(sectionHead({ eyebrow: g.title, title: g.text }) + serviceCards(services.filter((s) => s.group === g.id)), { tone: i % 2 ? 'soft' : '' })).join('') +
     section(sectionHead({ eyebrow: 'Not sure where to start?', title: 'Describe the problem. We will recommend the route.', center: true, intro: 'Most clients do not arrive knowing whether they need a website, an application or a repair. That is completely fine.' }) + `<div class="center-link">${btn('Tell Us What You Need', '/contact/')}</div>`, { tone: 'soft' }) +
-    ctaBand({ title: 'Ready to talk about your project?', text: 'A free first conversation — no obligation.' });
+    ctaBand({ title: 'Ready to talk about your project?', text: 'The first conversation is free, with no obligation.' });
   add('/services/', page({
     path: '/services/',
     title: 'Software, Web & App Development Services | Benzo',
@@ -102,7 +102,7 @@ const ctaTitles = {
   improve: 'Tell us what needs fixing or improving.',
   automate: 'Let’s find the work you can stop doing by hand.',
   grow: 'Let’s make your business easier to find.',
-  run: 'Let’s take it live — and keep it running.'
+  run: 'Let’s take it live and keep it running.'
 };
 for (const s of services) {
   const related = s.related.map((r) => services.find((x) => x.slug === r));
@@ -114,7 +114,7 @@ for (const s of services) {
   }) + renderBlocks(s.sections) +
     section(sectionHead({ eyebrow: 'FAQ', title: 'Common questions', center: true }) + faqBlock(s.faqs), { tone: s.sections.length % 2 ? 'soft' : '' }) +
     section(sectionHead({ title: 'Related services' }) + serviceCards(related)) +
-    ctaBand({ title: ctaTitles[s.group], text: 'Tell us what you need. You will get honest advice and a clear next step.', primary: { label: s.cta.label, href: s.cta.href } });
+    ctaBand({ title: ctaTitles[s.group], text: 'Tell us what you need. You will get clear advice and a clear next step.', primary: { label: s.cta.label, href: s.cta.href } });
   add(`/services/${s.slug}/`, page({
     path: `/services/${s.slug}/`, title: s.seo.title, description: s.seo.description,
     crumbs: [{ name: 'Services', href: '/services/' }, { name: s.name, href: `/services/${s.slug}/` }],
@@ -125,7 +125,7 @@ for (const s of services) {
 
 /* ============================ INDUSTRIES ============================ */
 {
-  const body = pageHero({ eyebrow: 'Industries', h1: 'Solutions for Different Industries', lead: 'A school, a clinic and a manufacturer all need something different. Here are examples of what Benzo can build for each — and if your sector is not listed, the approach is the same.', actions: btn('Discuss Your Industry', '/contact/') }) +
+  const body = pageHero({ eyebrow: 'Industries', h1: 'Solutions for Different Industries', lead: 'A school, a clinic and a manufacturer all need something different. Here are examples of what Benzo can build for each.', actions: btn('Discuss Your Industry', '/contact/') }) +
     section(`<div class="grid grid--3 industries">${industries.map((i) => `<article class="card card--tall reveal" id="${i.slug}"><span class="card__icon">${icon(i.icon)}</span><h2>${esc(i.name)}</h2><p>${esc(i.blurb)}</p><ul class="bullets">${i.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><a class="card__more" href="/contact/?message=${encodeURIComponent(`I would like to discuss a project for ${i.name.toLowerCase()}.`)}">Discuss a project ${icon('arrow')}</a></article>`).join('')}</div>`) +
     ctaBand({ title: 'Don’t see your industry?', text: 'The approach is the same everywhere: understand your business, then build what it needs.' });
   add('/industries/', page({
@@ -138,19 +138,19 @@ for (const s of services) {
 /* ============================ WORK ============================ */
 {
   const body = pageHero({ eyebrow: 'Work', h1: 'Projects and case studies', lead: 'A look at how Benzo approaches real business problems.' }) +
-    section(`<div class="notice reveal"><span class="notice__icon">${icon('shield')}</span><div><h2>An honest note about this work</h2><p>${esc(workNote)}</p></div></div>`, { cls: 'section--tight' }) +
+    section(`<div class="notice reveal"><span class="notice__icon">${icon('shield')}</span><div><h2>About this work</h2><p>${esc(workNote)}</p></div></div>`, { cls: 'section--tight' }) +
     section(`<div class="grid grid--2 projects">${projects.map(projectCard).join('')}</div>`, { cls: 'section--tight' }) +
     ctaBand({ title: 'Have a problem like one of these?', text: 'Tell us about it. We can start with a simple conversation.' });
   add('/work/', page({
     path: '/work/', title: 'Projects & Case Studies | Benzo',
-    description: 'Explore demonstration solutions and product concepts from Benzo — a clinic booking system, school management suite, property enquiry desk and lead-management concept.',
+    description: 'Explore demonstration solutions and product concepts from Benzo: a clinic booking system, school management suite, property enquiry desk and lead-management concept.',
     crumbs: [{ name: 'Work', href: '/work/' }], body
   }));
 
   for (const p of projects) {
     const others = projects.filter((x) => x.slug !== p.slug).slice(0, 2);
     const b = `<section class="page-hero"><div class="container"><div class="page-hero__text"><p class="eyebrow"><span class="badge">${esc(p.type)}</span> ${esc(p.industry)}</p><h1>${esc(p.name)}</h1><p class="lead">${esc(p.summary)}</p></div></div></section>
-    ${section(`<div class="case-visual reveal">${shot(p)}<p class="caption">Interface illustration — ${esc(p.type)}. Not a screenshot of a live client product.</p></div>`, { cls: 'section--tight' })}
+    ${section(`<div class="case-visual reveal">${shot(p)}<p class="caption">${esc(p.type)}, interface illustration. Not a screenshot of a live client product.</p></div>`, { cls: 'section--tight' })}
     ${section(`<div class="case"><div class="case__col"><h2>The Problem</h2><p class="body-lg">${esc(p.problem)}</p></div><div class="case__col"><h2>The Solution</h2><p class="body-lg">${esc(p.solution)}</p></div></div>`, { tone: 'soft' })}
     ${section(`<div class="case"><div class="case__col"><h2>Key Features</h2>${checks(p.features, 1)}</div><div class="case__col"><h2>Outcome</h2><p class="body-lg">${esc(p.outcome)}</p><h3 class="mt">What this demonstrates</h3>${chips(p.demonstrates)}</div></div>`)}
     ${section(`<div class="notice"><span class="notice__icon">${icon('shield')}</span><div><h2>About this ${esc(p.type.toLowerCase())}</h2><p>This was designed by Benzo to illustrate our approach. It is not presented as a paid client project, and it carries no customer testimonials or performance figures.</p></div></div>`, { tone: 'soft', cls: 'section--tight' })}
@@ -165,20 +165,20 @@ for (const s of services) {
 
 /* ============================ ABOUT ============================ */
 {
-  const body = pageHero({ eyebrow: 'About Benzo', h1: 'Practical, reliable and well-designed software for real businesses.', lead: 'Benzo is a digital solutions company focused on building practical, reliable and well-designed software for businesses and organisations. From websites and applications to automation, deployment and technical troubleshooting, we help clients turn requirements and problems into working digital solutions.', actions: btn('Start a Project', '/contact/') + btn('See Our Work', '/work/', 'secondary') }) +
-    section(`<div class="split"><div>${sectionHead({ eyebrow: 'What we do', title: 'One team across the whole digital lifecycle' })}<p class="body-lg">Many businesses end up juggling a designer, a developer, a hosting company and a freelancer who has gone quiet. We bring those pieces together, so that the people who understand your problem are the same people who build, launch and support the solution.</p><p class="body-lg">We work with small and local businesses, schools, clinics, real-estate firms, startups, professional-service companies and growing organisations that need dependable digital work without the overhead of a large agency.</p></div>
+  const body = pageHero({ eyebrow: 'About Benzo', h1: 'A digital solutions company for growing businesses.', lead: 'Benzo builds websites, applications and automation for businesses and organisations. We also handle deployment, maintenance and repairs, so one team looks after the whole product.', actions: btn('Start a Project', '/contact/') + btn('See Our Work', '/work/', 'secondary') }) +
+    section(`<div class="split"><div>${sectionHead({ eyebrow: 'What we do', title: 'One team, from first plan to long-term support' })}<p class="body-lg">Many businesses end up juggling a designer, a developer, a hosting company and a freelancer who has gone quiet. We bring those pieces together, so that the people who understand your problem are the same people who build, launch and support the solution.</p><p class="body-lg">We work with small and local businesses, schools, clinics, real-estate firms, startups, professional-service companies and growing organisations that need dependable digital work without the overhead of a large agency.</p></div>
     <div class="panel">${checks(['New websites, web apps and mobile apps', 'Improving and repairing existing products', 'Business automation and practical AI', 'SEO, performance and security', 'Deployment, hosting and migration', 'Maintenance and long-term support'], 1)}</div></div>`) +
     section(sectionHead({ eyebrow: 'Our values', title: 'What we care about', center: true }) + cards(values, { cols: 4, compact: true }), { tone: 'soft' }) +
     section(sectionHead({ eyebrow: 'How we work', title: 'Straightforward working principles' }) + `<div class="grid grid--3">
       <div class="card reveal"><span class="card__icon">${icon('message')}</span><h3>Plain language</h3><p>We explain technical decisions in business terms, and tell you what we recommend and why.</p></div>
       <div class="card reveal"><span class="card__icon">${icon('file')}</span><h3>Scope in writing</h3><p>You know what is included, when to expect it and what it costs before work begins.</p></div>
       <div class="card reveal"><span class="card__icon">${icon('lock')}</span><h3>Your data, your property</h3><p>We handle your information carefully, and ownership of what we build for you is agreed clearly upfront.</p></div></div>`) +
-    section(`<div class="notice reveal"><span class="notice__icon">${icon('shield')}</span><div><h2>What you will not hear from us</h2><p>We will not promise first place on Google, claim to be the best in the world, or show you testimonials and numbers we cannot prove. We would rather earn your trust with clear work and honest advice.</p></div></div>`, { tone: 'soft', cls: 'section--tight' }) +
-    section(sectionHead({ eyebrow: 'Why choose Benzo', title: 'Ten reasons businesses work with us' }) + cards(whyBenzo, { cols: 5, compact: true })) +
+    section(`<div class="notice reveal"><span class="notice__icon">${icon('shield')}</span><div><h2>What you will not hear from us</h2><p>We will not promise first place on Google, claim to be the best in the world, or show you testimonials and numbers we cannot prove. We prefer to be judged on the work itself.</p></div></div>`, { tone: 'soft', cls: 'section--tight' }) +
+    section(sectionHead({ eyebrow: 'Why choose Benzo', title: 'What you can expect from us' }) + cards(whyBenzo, { cols: 5, compact: true })) +
     ctaBand({ title: 'Let’s talk about your project.', text: 'The first conversation is free and there is no obligation.' });
   add('/about/', page({
     path: '/about/', title: 'About Benzo | Digital Solutions Company',
-    description: 'Benzo is a digital solutions company building practical, reliable software for businesses — websites, apps, automation, deployment and technical support.',
+    description: 'Benzo is a digital solutions company building practical, reliable software for businesses: websites, apps, automation, deployment and technical support.',
     crumbs: [{ name: 'About', href: '/about/' }], schema: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About Benzo', url: abs('/about/'), about: { '@id': abs('/#organization') } }], body
   }));
 }
@@ -201,10 +201,10 @@ for (const s of services) {
 
 /* ============================ INSIGHTS ============================ */
 {
-  const body = pageHero({ eyebrow: 'Insights', h1: 'Practical advice on websites, software and digital growth.', lead: 'Plain-language guides for business owners — written to help you make better decisions, whether or not you ever work with us.' }) +
+  const body = pageHero({ eyebrow: 'Insights', h1: 'Practical advice on websites, software and digital growth.', lead: 'Plain-language guides for business owners, written to help you make better decisions, whether or not you ever work with us.' }) +
     section(`<div class="filters" role="group" aria-label="Filter articles by category"><button type="button" class="chip is-active" data-filter="all">All</button>${categories.filter((c) => articles.some((a) => a.category === c)).map((c) => `<button type="button" class="chip" data-filter="${esc(c)}">${esc(c)}</button>`).join('')}</div>
     <div class="grid grid--3 articles">${[...articles].sort((a, b) => b.date.localeCompare(a.date)).map((a) => `<a class="article-card reveal" href="/insights/${a.slug}/" data-cat="${esc(a.category)}"><span class="article-card__cat">${esc(a.category)}</span><h2>${esc(a.title)}</h2><p>${esc(a.description)}</p><span class="article-card__meta">${fmtDate(a.date)} · ${a.read} min read</span></a>`).join('')}</div>`, { cls: 'section--tight' }) +
-    ctaBand({ title: 'Have a question we haven’t covered?', text: 'Ask us directly — we are happy to help.' });
+    ctaBand({ title: 'Have a question we haven’t covered?', text: 'Ask us directly.' });
   add('/insights/', page({
     path: '/insights/', title: 'Insights: Website, SEO & Business Technology | Benzo',
     description: 'Practical guides on website development, SEO, performance, automation, mobile apps and digital transformation for small and growing businesses.',
@@ -216,7 +216,7 @@ for (const s of services) {
     const b = `<article>
     <header class="article-head"><div class="container container--narrow"><p class="eyebrow"><a href="/insights/">Insights</a> · ${esc(a.category)}</p><h1>${esc(a.title)}</h1><p class="lead">${esc(a.description)}</p><p class="article-meta">By Benzo Team · <time datetime="${a.date}">${fmtDate(a.date)}</time> · ${a.read} min read</p></div></header>
     <div class="container container--narrow"><div class="prose">${md(a.body)}</div>
-    <aside class="article-cta"><h2>Need help with this?</h2><p>Tell us about your situation and we will give you honest, practical advice.</p><div class="btn-row">${btn('Talk to Benzo', '/contact/')}${btn('View services', '/services/', 'secondary')}</div></aside></div></article>
+    <aside class="article-cta"><h2>Need help with this?</h2><p>Tell us about your situation and we will give you practical advice.</p><div class="btn-row">${btn('Talk to Benzo', '/contact/')}${btn('View services', '/services/', 'secondary')}</div></aside></div></article>
     ${section(sectionHead({ title: 'Keep reading' }) + `<div class="grid grid--2 articles">${rel.map((x) => `<a class="article-card" href="/insights/${x.slug}/"><span class="article-card__cat">${esc(x.category)}</span><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p><span class="article-card__meta">${fmtDate(x.date)} · ${x.read} min read</span></a>`).join('')}</div>`, { tone: 'soft' })}`;
     add(`/insights/${a.slug}/`, page({
       path: `/insights/${a.slug}/`, title: `${a.title} | Benzo Insights`.length <= 62 ? `${a.title} | Benzo Insights` : `${a.title} | Benzo`, description: a.description, ogType: 'article', article: a,
@@ -231,12 +231,12 @@ for (const s of services) {
 for (const l of locations) {
   const others = l.related.map((r) => locations.find((x) => x.slug === r));
   const body = pageHero({ eyebrow: `${l.service} · ${l.place}`, h1: esc(l.h1), lead: esc(l.lead), actions: btn('Start a Project', `/contact/?service=${encodeURIComponent(l.ctaService)}`) + btn('Get a Free Consultation', '/contact/?topic=consultation', 'secondary') }) +
-    section(`<div class="split"><div>${sectionHead({ title: esc(l.intro.title) })}${l.intro.body.map((p) => `<p class="body-lg">${esc(p)}</p>`).join('')}</div><div class="panel">${sectionHead({ title: 'What you get', h: 2 })}${checks(['Mobile-first, fast-loading design', 'Clear contact and enquiry options', 'Search-ready structure', 'Honest advice and a written quote', 'Support after launch'], 1)}</div></div>`) +
+    section(`<div class="split"><div>${sectionHead({ title: esc(l.intro.title) })}${l.intro.body.map((p) => `<p class="body-lg">${esc(p)}</p>`).join('')}</div><div class="panel">${sectionHead({ title: 'What you get', h: 2 })}${checks(['Mobile-first, fast-loading design', 'Clear contact and enquiry options', 'Search-ready structure', 'Clear advice and a written quote', 'Support after launch'], 1)}</div></div>`) +
     section(sectionHead({ title: esc(l.blocks[0].title) }) + cards(l.blocks[0].items.map(([t, d]) => ({ t, d })), { cols: 3 }), { tone: 'soft' }) +
     section(`<div class="split"><div>${sectionHead({ title: esc(l.blocks[1].title) })}<p class="body-lg">${esc(l.blocks[1].text)}</p></div><div>${sectionHead({ title: esc(l.areasTitle), h: 2 })}${chips(l.areas)}<p class="small">${esc(l.localSeo)}</p></div></div>`) +
     section(sectionHead({ eyebrow: 'FAQ', title: `${l.service} in ${esc(l.place)}: common questions`, center: true }) + faqBlock(l.faqs), { tone: 'soft' }) +
     section(sectionHead({ title: 'Related services and locations' }) + `<div class="grid grid--3">${others.map((o) => `<a class="card card--link" href="/${o.slug}/"><h3>${esc(o.service)} in ${esc(o.place)}</h3><p>${esc(o.seo.description.slice(0, 120))}…</p><span class="card__more">Read more ${icon('arrow')}</span></a>`).join('')}<a class="card card--link" href="/services/"><h3>All Benzo services</h3><p>Web, apps, automation, SEO, fixing, deployment and maintenance.</p><span class="card__more">View services ${icon('arrow')}</span></a></div>`) +
-    ctaBand({ title: `Planning a project in ${l.place}?`, text: 'Tell us what you need. We will reply with honest advice and a clear next step.', primary: { label: 'Start a Project', href: `/contact/?service=${encodeURIComponent(l.ctaService)}` } });
+    ctaBand({ title: `Planning a project in ${l.place}?`, text: 'Tell us what you need. We will reply with advice and a clear next step.', primary: { label: 'Start a Project', href: `/contact/?service=${encodeURIComponent(l.ctaService)}` } });
   add(`/${l.slug}/`, page({
     path: `/${l.slug}/`, title: l.seo.title, description: l.seo.description,
     crumbs: [{ name: `${l.service} in ${l.place}`, href: `/${l.slug}/` }],
@@ -273,7 +273,7 @@ If you contact us through WhatsApp, email or phone, the provider of that service
 
 ## Sharing
 
-We may share information with trusted service providers who help us operate our business — for example hosting, email and analytics providers — only as needed for them to perform their service. We may also disclose information where required by law.
+We may share information with trusted service providers who help us operate our business (for example hosting, email and analytics providers) only as needed for them to perform their service. We may also disclose information where required by law.
 
 ## Cookies and analytics
 

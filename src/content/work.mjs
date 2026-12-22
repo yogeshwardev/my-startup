@@ -2,7 +2,7 @@
 // They are NOT paid client work. Add real client case studies here when available,
 // with type 'Case Study' and only claims you can substantiate.
 
-export const workNote = 'The projects below are demonstration solutions and product concepts designed by Benzo to show how we approach real business problems. They are not paid client engagements. Real client case studies will be published here, with permission, as projects launch.';
+export const workNote = 'These are demonstration projects designed by Benzo to show how we approach common business problems. They are not client work. Client case studies will be added, with permission, as projects launch.';
 
 export const projects = [
   {
@@ -11,9 +11,9 @@ export const projects = [
     type: 'Demo Solution',
     industry: 'Clinics',
     mock: 'clinic',
-    seo: { title: 'Clinic Appointment Desk — Demo Solution | Benzo', description: 'A Benzo demo solution showing how a clinic website with online booking and automated reminders can reduce phone tag and missed appointments.' },
+    seo: { title: 'Clinic Appointment Desk: Demo Solution | Benzo', description: 'A Benzo demo solution showing how a clinic website with online booking and automated reminders can reduce phone tag and missed appointments.' },
     summary: 'A clinic website with online booking, doctor schedules and automatic reminders.',
-    problem: 'Small clinics often manage appointments by phone and notebook. Reception is interrupted constantly, double-bookings happen, and patients forget their slots — leaving empty time that cannot be recovered.',
+    problem: 'Small clinics often manage appointments by phone and notebook. Reception is interrupted constantly, double-bookings happen, and patients forget their slots, which leaves empty time that cannot be recovered.',
     solution: 'We designed a clinic website with doctor profiles, service pages and a simple booking flow that shows real availability. Reception manages the day on one schedule screen, and patients receive confirmations and reminders automatically.',
     features: ['Doctor and service pages', 'Online appointment requests with live availability', 'Reception schedule dashboard', 'Automatic confirmation and reminder messages', 'Patient enquiry form', 'Mobile-first layout with click-to-call'],
     outcome: 'Intended outcome: fewer interruptions at reception, fewer missed appointments and a clearer picture of each day’s schedule. Because this is a demonstration, no real-world figures are claimed.',
@@ -25,7 +25,7 @@ export const projects = [
     type: 'Product Concept',
     industry: 'Schools',
     mock: 'school',
-    seo: { title: 'School Management Suite — Product Concept | Benzo', description: 'A Benzo product concept for a school management system covering attendance, fees, timetables, examinations and parent communication.' },
+    seo: { title: 'School Management Suite: Product Concept | Benzo', description: 'A Benzo product concept for a school management system covering attendance, fees, timetables, examinations and parent communication.' },
     summary: 'Attendance, fees, timetables, exams and parent communication in one system.',
     problem: 'Many schools run on separate registers, spreadsheets and messaging groups. Fee tracking is slow, parents are unsure where to find information and staff spend hours on administration.',
     solution: 'The concept brings the daily work of a school into one system with separate views for administrators, teachers and parents. Each group sees what they need and nothing more.',
@@ -39,7 +39,7 @@ export const projects = [
     type: 'Demo Solution',
     industry: 'Real Estate',
     mock: 'property',
-    seo: { title: 'Property Enquiry Desk — Demo Solution | Benzo', description: 'A Benzo demo solution for real-estate businesses: a property catalogue, lead capture, site-visit booking and automatic follow-up.' },
+    seo: { title: 'Property Enquiry Desk: Demo Solution | Benzo', description: 'A Benzo demo solution for real-estate businesses: a property catalogue, lead capture, site-visit booking and automatic follow-up.' },
     summary: 'A property catalogue with lead capture, site-visit booking and follow-up.',
     problem: 'Real-estate enquiries arrive from many places and are easily lost. Without prompt follow-up, interested buyers move on to the next agent.',
     solution: 'We designed a property website with a searchable catalogue, clear enquiry and site-visit forms, and a simple lead pipeline for the sales team. New enquiries trigger an immediate acknowledgement and scheduled follow-up reminders.',
@@ -53,7 +53,7 @@ export const projects = [
     type: 'Product Concept',
     industry: 'Professional Services',
     mock: 'leads',
-    seo: { title: 'Lead Flow — Product Concept | Benzo', description: 'A Benzo product concept showing how enquiry capture, instant acknowledgement and structured follow-up can stop small businesses losing leads.' },
+    seo: { title: 'Lead Flow: Product Concept | Benzo', description: 'A Benzo product concept showing how enquiry capture, instant acknowledgement and structured follow-up can stop small businesses losing leads.' },
     summary: 'Automatic enquiry capture and follow-up for service businesses.',
     problem: 'Small service businesses receive enquiries by form, phone, email and WhatsApp. Without a single place to track them, replies are late and leads quietly disappear.',
     solution: 'The concept collects every enquiry into one list, acknowledges it instantly, assigns an owner and reminds the team when a follow-up is due. A simple dashboard shows what is new, in progress and won.',

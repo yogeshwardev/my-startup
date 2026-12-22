@@ -18,15 +18,15 @@ export const services = [
     short: 'Business, corporate, school, clinic, real-estate and e-commerce websites built to convert visitors into enquiries.',
     seo: {
       title: 'Website Development Company for Businesses | Benzo',
-      description: 'Benzo builds fast, mobile-friendly, SEO-ready business websites — corporate, school, clinic, real-estate, e-commerce and booking sites. Request a consultation.'
+      description: 'Benzo builds fast, mobile-friendly, SEO-ready business websites, including corporate, school, clinic, real-estate, e-commerce and booking sites. Request a consultation.'
     },
     eyebrow: 'Website Development',
     h1: 'Business websites that look credible and bring in enquiries.',
-    lead: 'Benzo designs and builds professional websites for businesses, schools, clinics and organisations — fast, mobile-friendly, search-ready and structured around what your visitors need to do next.',
+    lead: 'Benzo designs and builds professional websites for businesses, schools, clinics and organisations. They load quickly, work on phones and are structured around what your visitors need to do next.',
     cta: { label: 'Start a Project', href: '/contact/' },
     sections: [
       {
-        kind: 'cards', title: 'The kinds of websites we build', intro: 'Every site is planned around your audience and your goal — not poured into a generic template.', cols: 3,
+        kind: 'cards', title: 'The kinds of websites we build', intro: 'Every site is planned around your audience and your goal.', cols: 3,
         items: [
           { icon: 'building', t: 'Business & corporate websites', d: 'Clear company profiles, service pages and proof of credibility for established and growing firms.' },
           { icon: 'graduation', t: 'School websites', d: 'Admissions information, announcements, galleries, downloads and parent-friendly navigation.' },
@@ -42,12 +42,12 @@ export const services = [
       {
         kind: 'cards', title: 'What every Benzo website includes', cols: 3,
         items: [
-          { icon: 'smartphone', t: 'Mobile responsive', d: 'Designed for phones first, then scaled up — not shrunk down from desktop.' },
+          { icon: 'smartphone', t: 'Mobile responsive', d: 'Designed for phones first, then scaled up to larger screens.' },
           { icon: 'gauge', t: 'Fast loading', d: 'Optimised images and lean pages so visitors are not left waiting.' },
           { icon: 'layout', t: 'Professional design', d: 'A clean, consistent look that matches how serious your business is.' },
           { icon: 'search', t: 'SEO-ready structure', d: 'Proper titles, headings, clean URLs, sitemap and structured business data from day one.' },
           { icon: 'mail', t: 'Contact & enquiry systems', d: 'Forms that work, reach the right person and are tested before launch.' },
-          { icon: 'target', t: 'Business-focused layout', d: 'Each page leads to a clear next step — call, enquire, book or buy.' }
+          { icon: 'target', t: 'Business-focused layout', d: 'Each page leads to a clear next step: call, enquire, book or buy.' }
         ]
       },
       {
@@ -60,7 +60,7 @@ export const services = [
       }
     ],
     faqs: [
-      ['Do you use templates?', 'We design around your business and content. Where a proven pattern saves time, we use it — but the structure, wording and look are tailored to you.'],
+      ['Do you use templates?', 'We design around your business and content. Where a proven pattern saves time, we use it, but the structure, wording and look are your own.'],
       ['Will my website appear on Google?', 'We build strong technical and content foundations that improve your ability to appear in relevant searches. Rankings depend on competition and time, so we never promise a specific position.'],
       ['Can I update the content myself?', 'Yes, where it makes sense. We can set the site up so that routine changes are simple, and we can also handle updates for you under a maintenance plan.']
     ],
@@ -74,7 +74,7 @@ export const services = [
     short: 'Dashboards, portals, management systems, CRMs and internal tools built around your actual process.',
     seo: {
       title: 'Custom Web Application Development | Benzo',
-      description: 'Custom web applications for business — admin dashboards, customer portals, CRMs, booking, inventory and school management systems built around your real workflow.'
+      description: 'Custom web applications for business: admin dashboards, customer portals, CRMs, booking, inventory and school management systems built around your real workflow.'
     },
     eyebrow: 'Web Applications',
     h1: 'Custom business software, built around how you actually work.',
@@ -101,7 +101,7 @@ export const services = [
       {
         kind: 'split', title: 'Designed around your real process',
         body: [
-          'Off-the-shelf software forces you to change how you work. Our systems are the other way round: we map your actual process first — who does what, what gets approved, where things get stuck — and then build software that fits it.',
+          'Off-the-shelf software often forces you to change how you work. We map your process first (who does what, what gets approved, where things get stuck) and build software that fits it.',
           'That means less training, fewer workarounds and a system your team actually uses.'
         ],
         points: ['Process mapping before any design or build', 'Role-based access so people see only what they should', 'Reports and exports your accountant and management can use', 'Room to grow: new features can be added in stages']
@@ -112,7 +112,7 @@ export const services = [
       }
     ],
     faqs: [
-      ['Can you replace our spreadsheets?', 'Yes. Spreadsheets are often the best starting point — we study how you use them and turn the process into a proper system, including importing your existing data.'],
+      ['Can you replace our spreadsheets?', 'Yes. Spreadsheets are often the best starting point. We study how you use them and turn the process into a proper system, including importing your existing data.'],
       ['Can the system be built in stages?', 'Yes. We commonly start with the most valuable part, launch it, and add features as the business needs them.'],
       ['Who owns the finished software?', 'Ownership terms are agreed in writing before work begins, so there is never any doubt about your rights to what we build for you.']
     ],
@@ -162,16 +162,16 @@ export const services = [
       {
         kind: 'split', title: 'Before you build an app, make sure you need one',
         body: [
-          'Not every idea needs a mobile app. Sometimes a well-built mobile website or a web application serves the same purpose at lower cost. We will tell you honestly which route fits your goal and budget.',
+          'Not every idea needs a mobile app. Sometimes a well-built mobile website or a web application serves the same purpose at lower cost. We will tell you which route fits your goal and budget.',
           'If an app is the right answer, we plan the first release around the features that matter most so you can launch, learn from real users, and grow from there.'
         ],
-        points: ['Honest advice on app vs. mobile website', 'Focused first release, not an overloaded one', 'Launch support for app stores', 'Ongoing updates and support after release']
+        points: ['Advice on app vs. mobile website', 'Focused first release, not an overloaded one', 'Launch support for app stores', 'Ongoing updates and support after release']
       }
     ],
     faqs: [
       ['How long does it take to build a mobile app?', 'It depends on scope. A focused first release is much quicker than a feature-heavy product. After one conversation we can give you a realistic timeline.'],
       ['Do you handle publishing to the app stores?', 'Yes. We prepare the listing, assets and submission and help you through review.'],
-      ['Can you improve an app that already exists?', 'Yes — see our app fixing and improvement support. We can pick up unfinished or problematic apps.']
+      ['Can you improve an app that already exists?', 'Yes. See our app fixing and improvement support. We can pick up unfinished or problematic apps.']
     ],
     related: ['web-applications', 'maintenance', 'website-fixing']
   },
@@ -180,14 +180,14 @@ export const services = [
     group: 'improve',
     name: 'Website & App Fixing',
     icon: 'wrench',
-    short: 'Broken pages, login and payment problems, slow sites, crashes, hosting and deployment failures — diagnosed and fixed.',
+    short: 'Broken pages, login and payment problems, slow sites, crashes, hosting and deployment failures, diagnosed and fixed.',
     seo: {
       title: 'Website & App Bug Fixing Services | Benzo',
       description: 'Website not working? Benzo fixes broken pages, login and payment problems, form errors, slow sites, SSL, hosting and deployment failures in existing sites and apps.'
     },
     eyebrow: 'Website & App Fixing',
     h1: 'Already have a website or app? You may not need to rebuild it.',
-    lead: 'Something broken, slow or half-finished? Benzo inspects existing websites and applications, finds the real cause and fixes it — often at a fraction of the cost of starting over.',
+    lead: 'Something broken, slow or half-finished? Benzo inspects existing websites and applications, finds the cause and fixes it, often for much less than starting over.',
     cta: { label: 'Tell Us What’s Broken', href: '/contact/?service=Existing%20Website%20Fix' },
     sections: [
       {
@@ -215,13 +215,13 @@ export const services = [
       },
       {
         kind: 'split', title: 'How we handle a fix',
-        body: ['You describe what is wrong — in plain words is fine, screenshots help. We reproduce the issue, identify the cause, tell you what needs doing and what it will take, and then fix it. Where relevant we test around the fix so one repair does not create another problem.'],
+        body: ['You describe what is wrong. Plain words are fine and screenshots help. We reproduce the issue, identify the cause, tell you what needs doing and what it will take, and then fix it. Where relevant we test around the fix so one repair does not create another problem.'],
         points: ['Tell us the problem', 'We inspect and diagnose', 'You get a clear plan and quote', 'We fix, test and confirm with you']
       },
       {
         kind: 'cards', title: 'Left halfway by a previous developer?', cols: 2,
         items: [
-          { icon: 'clipboard', t: 'We review what exists', d: 'We assess the current state of the project honestly: what is usable, what needs repair and what should be replaced.' },
+          { icon: 'clipboard', t: 'We review what exists', d: 'We assess the current state of the project: what is usable, what needs repair and what should be replaced.' },
           { icon: 'rocket', t: 'We help you finish', d: 'Where the foundation is sound we complete the work. Where it is not, we explain why and recommend the sensible alternative.' }
         ]
       }
@@ -241,7 +241,7 @@ export const services = [
     short: 'Modernise old, slow or confusing websites to look professional and generate more enquiries.',
     seo: {
       title: 'Website Redesign Services | Benzo',
-      description: 'Benzo redesigns outdated, slow or confusing websites — improving design, content structure, mobile experience, performance and search foundations to win more enquiries.'
+      description: 'Benzo redesigns outdated, slow or confusing websites, improving design, content structure, mobile experience, performance and search foundations to win more enquiries.'
     },
     eyebrow: 'Website Redesign',
     h1: 'A website that matches the quality of your business.',
@@ -287,7 +287,7 @@ export const services = [
     },
     eyebrow: 'Performance Optimisation',
     h1: 'A faster website keeps more of the visitors you already have.',
-    lead: 'Slow pages quietly cost enquiries and sales. Benzo finds out what is slowing your website or application down and fixes it — focusing on real-world speed, especially on mobile.',
+    lead: 'Slow pages quietly cost enquiries and sales. Benzo finds out what is slowing your website or application down and fixes it, with most attention on mobile.',
     cta: { label: 'Get a Speed Review', href: '/contact/?service=Website' },
     sections: [
       {
@@ -318,7 +318,7 @@ export const services = [
     ],
     faqs: [
       ['Why is my website slow?', 'The usual causes are oversized images, too many scripts or plug-ins, slow hosting and heavy page design. A review shows which apply to you.'],
-      ['Can you guarantee a particular speed score?', 'We commit to measurable improvement and honest reporting. Scores depend on your platform and content, so we do not guarantee specific numbers.'],
+      ['Can you guarantee a particular speed score?', 'We commit to measurable improvement and clear reporting. Scores depend on your platform and content, so we do not guarantee specific numbers.'],
       ['Will optimisation change how my site looks?', 'No. The aim is the same site, delivered faster.']
     ],
     related: ['website-fixing', 'seo', 'deployment-hosting']
@@ -331,7 +331,7 @@ export const services = [
     short: 'Responsible, business-oriented security reviews and hardening for websites and applications.',
     seo: {
       title: 'Website & Application Security Improvements | Benzo',
-      description: 'Benzo helps businesses strengthen website and application security — secure configuration, SSL, security headers, access control, backups and dependency updates.'
+      description: 'Benzo helps businesses strengthen website and application security: secure configuration, SSL, security headers, access control, backups and dependency updates.'
     },
     eyebrow: 'Security Improvements',
     h1: 'Sensible security for the systems your business depends on.',
@@ -359,7 +359,7 @@ export const services = [
     ],
     faqs: [
       ['Do you test sites you do not own?', 'No. We only work on systems that belong to you or that you are formally authorised to manage.'],
-      ['Can you make my website completely secure?', 'No honest provider can promise that. We significantly reduce common risks and make recovery easier if something goes wrong.'],
+      ['Can you make my website completely secure?', 'No provider can promise that. We significantly reduce common risks and make recovery easier if something goes wrong.'],
       ['My site was hacked. Can you help?', 'Yes. We can help investigate, restore from a clean state, close the gap that was used and put better protections in place.']
     ],
     related: ['maintenance', 'deployment-hosting', 'website-fixing']
@@ -414,7 +414,7 @@ export const services = [
       }
     ],
     faqs: [
-      ['Will my customers know they are talking to an automated system?', 'You decide. Many automations are invisible — reminders, confirmations, internal notifications. Where a message is automated we keep it helpful and clear.'],
+      ['Will my customers know they are talking to an automated system?', 'You decide. Many automations are invisible, such as reminders, confirmations and internal notifications. Where a message is automated we keep it helpful and clear.'],
       ['Do I need to change my current tools?', 'Usually not. We connect the tools you already use wherever possible.'],
       ['What if something goes wrong?', 'We build in checks and alerts, and offer maintenance so automations keep running reliably.']
     ],
@@ -425,10 +425,10 @@ export const services = [
     group: 'automate',
     name: 'AI Solutions',
     icon: 'spark',
-    short: 'Practical AI assistants, document processing and smart search — applied where they genuinely help.',
+    short: 'Practical AI assistants, document processing and smart search, applied where they are useful.',
     seo: {
       title: 'Practical AI Solutions for Business | Benzo',
-      description: 'Benzo builds practical AI tools for business — chat and support assistants, document processing, knowledge assistants, smart search and workflow assistants.'
+      description: 'Benzo builds practical AI tools for business: chat and support assistants, document processing, knowledge assistants, smart search and workflow assistants.'
     },
     eyebrow: 'AI Solutions',
     h1: 'AI that solves a specific business problem.',
@@ -455,11 +455,11 @@ export const services = [
       },
       {
         kind: 'checks', title: 'What to expect', cols: 2,
-        items: ['A clear use case and success measure before building', 'Honest guidance on accuracy and limits', 'Human review for important decisions', 'Careful handling of business and customer data', 'Integration with your existing website or tools', 'Support after launch as needs change']
+        items: ['A clear use case and success measure before building', 'Clear guidance on accuracy and limits', 'Human review for important decisions', 'Careful handling of business and customer data', 'Integration with your existing website or tools', 'Support after launch as needs change']
       }
     ],
     faqs: [
-      ['Is AI right for my business?', 'Only if there is a repetitive, information-heavy task it can genuinely help with. We will tell you honestly if it is not worth it yet.'],
+      ['Is AI right for my business?', 'Only if there is a repetitive, information-heavy task it can help with. We will tell you if it is not worth it yet.'],
       ['Will an AI assistant always give correct answers?', 'No AI system is perfect. We design for accuracy where it matters, limit what the assistant answers, and add review steps for important outputs.'],
       ['Is my business data safe?', 'We design with data protection in mind and explain exactly what data is used and where it goes before we build.']
     ],
@@ -477,7 +477,7 @@ export const services = [
     },
     eyebrow: 'SEO Services',
     h1: 'Be easier for the right customers to find.',
-    lead: 'We build strong technical and content foundations that improve your ability to appear in relevant searches — properly structured pages, fast loading, clear information and sound tracking.',
+    lead: 'We build strong technical and content foundations that improve your ability to appear in relevant searches: properly structured pages, fast loading, clear information and sound tracking.',
     cta: { label: 'Request an SEO Review', href: '/contact/?service=SEO' },
     sections: [
       {
@@ -500,12 +500,12 @@ export const services = [
         ]
       },
       {
-        kind: 'notice', title: 'An honest note about rankings',
+        kind: 'notice', title: 'A note about rankings',
         body: 'No one can guarantee a first position on Google, and anyone who does is not being straight with you. What we do is build the technical and content foundations that improve your ability to appear in relevant searches, then measure and refine. Results depend on your market, your competition and time.'
       },
       {
         kind: 'split', title: 'SEO built into the work, not added at the end',
-        body: ['When Benzo builds or redesigns your website, search foundations are part of the build — not an afterthought. For existing websites, we begin with a review, fix the issues that matter most and set up tracking so progress is visible.'],
+        body: ['When Benzo builds or redesigns your website, search foundations are part of the build. For existing websites, we begin with a review, fix the issues that matter most and set up tracking so progress is visible.'],
         points: ['Review of your current search presence', 'Priority fixes ranked by impact', 'Content and structure improvements', 'Tracking and clear reporting']
       }
     ],
@@ -541,7 +541,7 @@ export const services = [
           { icon: 'pin', t: 'Local search presence', d: 'Clear signals about where you are and who you serve.' },
           { icon: 'file', t: 'Website information', d: 'Complete, accurate pages describing your services and location.' },
           { icon: 'phone', t: 'Contact information', d: 'Phone, address and hours that are easy to find and identical everywhere.' },
-          { icon: 'compass', t: 'Service-area pages', d: 'Genuinely useful pages for the areas you serve — never thin copies.' },
+          { icon: 'compass', t: 'Service-area pages', d: 'A useful, separately written page for each area you serve.' },
           { icon: 'building', t: 'Business profile consistency', d: 'The same name, address and phone across your site and online listings.' },
           { icon: 'target', t: 'Local enquiry conversion', d: 'Click-to-call, WhatsApp and enquiry forms that turn visits into contacts.' }
         ]
@@ -562,7 +562,7 @@ export const services = [
     group: 'run',
     name: 'Deployment & Hosting',
     icon: 'server',
-    short: 'Take websites and applications live — domain, DNS, SSL, hosting, email, backups, monitoring and migration.',
+    short: 'Take websites and applications live: domain, DNS, SSL, hosting, email, backups, monitoring and migration.',
     seo: {
       title: 'Website & App Deployment Services | Hosting, SSL & Servers | Benzo',
       description: 'Deploy websites and applications with Benzo. We handle hosting, servers, domains, DNS, SSL, databases, backups, monitoring and production migrations.'
@@ -597,7 +597,7 @@ export const services = [
     faqs: [
       ['Can you deploy a project that someone else built?', 'Yes. We review it first to make sure it is ready for production.'],
       ['Will my website go offline during a migration?', 'We plan migrations to avoid or minimise downtime and tell you in advance about any expected interruptions.'],
-      ['Do I own my domain and hosting accounts?', 'Yes — we recommend accounts are registered in your name, and we work with the access you give us.']
+      ['Do I own my domain and hosting accounts?', 'Yes. We recommend accounts are registered in your name, and we work with the access you give us.']
     ],
     related: ['maintenance', 'security-improvements', 'website-fixing']
   },

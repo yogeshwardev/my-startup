@@ -30,14 +30,11 @@ function studio(renderer) {
     const m = new Mesh(new BoxGeometry(...size), new MeshBasicMaterial({ color: new Color(color).multiplyScalar(power) }));
     m.position.set(...pos); m.lookAt(0, 0, 0); s.add(m);
   };
-  box('#ffffff', 14, [6, 1.4, .1], [-3, 7, 3]);
-  box('#ffffff', 10, [.5, 9, .1], [7, 1, 3]);
-  box('#dbe8ff', 7, [.35, 9, .1], [5.2, 0, 6]);
-  box('#2f6bff', 9, [7, 2.4, .1], [-7, -1, -4]);
-  box('#6f4dff', 5, [.8, 7, .1], [-7, 2, 3]);
-  box('#2f6bff', 10, [5, .9, .1], [3, -6, 2]);
-  box('#ffffff', 5, [.4, 8, .1], [-2, 0, -8]);
-  box('#1a2334', 1, [16, 16, .1], [0, 0, 11]);
+  box('#ffffff', 9, [8, 3, .1], [-2, 7, 3]);
+  box('#ffffff', 5, [1.6, 8, .1], [7, 1, 3]);
+  box('#ffffff', 2.2, [2.4, 7, .1], [-7, 1, 2]);
+  box('#ffffff', 2, [8, 1, .1], [0, 3, -8]);
+  box('#8c8c8c', .35, [16, 16, .1], [0, 0, 11]);
   const p = new PMREMGenerator(renderer);
   const env = p.fromScene(s, 0.02).texture;
   p.dispose();
@@ -46,13 +43,13 @@ function studio(renderer) {
 
 export function light(scene, renderer) {
   scene.environment = studio(renderer);
-  const key = new DirectionalLight('#ffffff', 1.9); key.position.set(-3, 3, 8); scene.add(key);
-  const warm = new DirectionalLight('#3d7bff', 3); warm.position.set(4, -5, 1.5); scene.add(warm);
+  const key = new DirectionalLight('#ffffff', 2.2); key.position.set(-3, 3, 8); scene.add(key);
+  const rim = new DirectionalLight('#ffffff', 1.2); rim.position.set(5, 4, -4); scene.add(rim);
 }
 
 export function logo() {
-  const white = new MeshPhysicalMaterial({ color: '#ffffff', roughness: .24, metalness: .12, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: .8 });
-  const blue = new MeshPhysicalMaterial({ color: '#1f63e8', roughness: .22, metalness: .6, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.5 });
+  const white = new MeshPhysicalMaterial({ color: '#f2f2f0', roughness: .5, metalness: 0, clearcoat: .3, clearcoatRoughness: .35, envMapIntensity: .7 });
+  const blue = new MeshPhysicalMaterial({ color: '#2f66bd', roughness: .45, metalness: .05, clearcoat: .3, clearcoatRoughness: .3, envMapIntensity: .8 });
   const group = new Group();
   const pieces = [solid(TOP, .62, white), solid(RIBBON, .86, blue), solid(BOTTOM, .62, white)];
   pieces.forEach((p) => group.add(p));

@@ -10,9 +10,9 @@ export const ease = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
 export const mix = (a, b, t) => a + (b - a) * t;
 export const tex = (c) => { const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 8; return t; };
 
-const metal = new MeshPhysicalMaterial({ color: '#aeb6c6', metalness: 1, roughness: .26 });
+const metal = new MeshPhysicalMaterial({ color: '#b9babd', metalness: 1, roughness: .36 });
 const black = new MeshStandardMaterial({ color: '#0a0b0e', roughness: .45, metalness: .2 });
-export const slab = new MeshStandardMaterial({ color: '#1b2030', roughness: .5 });
+export const slab = new MeshStandardMaterial({ color: '#1c1c1e', roughness: .5 });
 
 function rounded(w, h, r) {
   const s = new Shape(), x = -w / 2, y = -h / 2;
@@ -29,7 +29,7 @@ export function face(w, h, r, map) {
 export function makeLaptop(map) {
   const group = new Group(), lid = new Group(), o = new Object3D();
   group.add(new Mesh(new RoundedBoxGeometry(3.5, .11, 2.3, 4, .05), metal));
-  const pad = new Mesh(new PlaneGeometry(1.05, .62), new MeshStandardMaterial({ color: '#a4abb8', metalness: .7, roughness: .45 }));
+  const pad = new Mesh(new PlaneGeometry(1.05, .62), new MeshStandardMaterial({ color: '#a6a7aa', metalness: .7, roughness: .45 }));
   pad.rotation.x = -Math.PI / 2; pad.position.set(0, .057, .74); group.add(pad);
   const keys = new InstancedMesh(new RoundedBoxGeometry(.19, .03, .17, 2, .012), black, 70);
   for (let i = 0; i < 70; i++) { o.position.set(-1.45 + (i % 14) * .223, .062, -.72 + Math.floor(i / 14) * .225); o.updateMatrix(); keys.setMatrixAt(i, o.matrix); }
