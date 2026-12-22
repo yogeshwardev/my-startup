@@ -52,7 +52,7 @@ export const projects = [
     name: 'Lead Flow',
     type: 'Product Concept',
     industry: 'Professional Services',
-    mock: 'pipeline',
+    mock: 'leads',
     seo: { title: 'Lead Flow — Product Concept | Benzo', description: 'A Benzo product concept showing how enquiry capture, instant acknowledgement and structured follow-up can stop small businesses losing leads.' },
     summary: 'Automatic enquiry capture and follow-up for service businesses.',
     problem: 'Small service businesses receive enquiries by form, phone, email and WhatsApp. Without a single place to track them, replies are late and leads quietly disappear.',

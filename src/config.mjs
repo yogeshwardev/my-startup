@@ -26,7 +26,7 @@ export const site = {
   testimonials: [],
   lastUpdated: '2026-10-12',
   // Change whenever CSS or JS changes, so browsers fetch the new files.
-  assetVersion: '2026-12-22'
+  assetVersion: '2026-12-22b'
 };
 
 export const placeholders = () => {

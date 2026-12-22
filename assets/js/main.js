@@ -62,11 +62,17 @@
       $('.container', ph).appendChild(spot);
     }
   }
+  var tale = $('.story');
+  if (tale && !calm) {
+    var gl = null;
+    try { gl = d.createElement('canvas').getContext('webgl2'); } catch (e) { /* no WebGL: keep the plain layout */ }
+    if (gl) tale.classList.add('is-live');
+  }
   if ($('[data-mark3d]')) {
     var load3d = function () {
       var s = d.createElement('script');
       s.src = '/assets/js/mark3d.js?' + ver;
-      s.onerror = function () { $$('[data-mark3d]').forEach(function (h) { h.classList.add('is-flat'); }); };
+      s.onerror = function () { $$('[data-mark3d]').forEach(function (h) { h.classList.add('is-flat'); }); if (tale) tale.classList.remove('is-live'); };
       d.body.appendChild(s);
     };
     if (d.readyState === 'complete') load3d(); else window.addEventListener('load', load3d);

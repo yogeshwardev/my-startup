@@ -31,9 +31,9 @@ Deploy by uploading the contents of `public/` to any static host (Netlify, Cloud
 
 Replace `assets/img/og-image.png` (1200×630) if you want a different social-share preview.
 
-## 3D logo
+## 3D
 
-The hero logo is drawn by `src/3d/mark3d.js` (three.js). The site serves the bundled copy, `assets/js/mark3d.js`, so a normal `node build.mjs` needs nothing extra. After editing the source, rebuild it with `src/3d/bundle.mjs` (instructions at the top of that file).
+The home page scroll story is `src/3d/story.js`, the logo on inner pages is `src/3d/mark3d.js`, and the demo product screens are drawn in `src/3d/screens.js` (three.js). The site serves the bundled copy, `assets/js/mark3d.js`, so a normal `node build.mjs` needs nothing extra. After editing the source, rebuild it with `src/3d/bundle.mjs` (instructions at the top of that file).
 
 When CSS or JS changes, also change `assetVersion` in `src/config.mjs`.
 
