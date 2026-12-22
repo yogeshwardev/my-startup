@@ -42,8 +42,8 @@ export const draw = {
     });
     k.pill('Confirm 11:00', 808, 464, 336, 56, '#0c2b2a', '#fff', 20);
     ['General care', 'Child health', 'Dental', 'Skin'].forEach((t, i) => {
-      const x = 56 + i * 296; k.box(x, 640, 272, 120, '#fff', 20); k.box(x + 24, 672, 56, 56, ['#d8f3ed', '#ffe9d6', '#dfe9ff', '#fde2ea'][i], 16);
-      k.dot(x + 52, 700, 11, ['#0b8f7c', '#f08a2c', '#3f74e0', '#dc4f7c'][i]); k.text(t, x + 98, 708, 22, '#0c2b2a', 600);
+      const x = 56 + i * 296; k.box(x, 640, 272, 120, '#fff', 20); k.box(x + 24, 672, 56, 56, ['#d8f3ed', '#ebe2ff', '#dfe9ff', '#fde2ea'][i], 16);
+      k.dot(x + 52, 700, 11, ['#0b8f7c', '#8a56e2', '#3f74e0', '#dc4f7c'][i]); k.text(t, x + 98, 708, 22, '#0c2b2a', 600);
     });
   },
   school(g) {
@@ -51,14 +51,14 @@ export const draw = {
     k.box(0, 0, 1280, 800, '#f5f6fc'); k.box(0, 0, 232, 800, '#28307c'); k.dot(48, 56, 16, '#ffc84a'); k.text('School', 78, 65, 26, '#fff', 700, H);
     ['Overview', 'Attendance', 'Fees', 'Timetable', 'Exams', 'Parents'].forEach((t, i) => { if (!i) k.box(16, 108, 200, 52, '#3d47a4', 12); k.text(t, 44, 141 + i * 62, 20, i ? '#b9bfee' : '#fff', 500); });
     k.text('Good morning', 272, 78, 38, '#1c2250', 700, H); k.pill('Send notice', 1066, 38, 174, 50, '#28307c', '#fff', 19);
-    [['Present today', '#28307c', .92], ['Fees collected', '#12a36d', .74], ['Homework set', '#f08a2c', .58]].forEach(([t, c, v], i) => {
+    [['Present today', '#28307c', .92], ['Fees collected', '#12a36d', .74], ['Homework set', '#8a56e2', .58]].forEach(([t, c, v], i) => {
       const x = 272 + i * 330; k.box(x, 118, 308, 150, '#fff', 20); k.text(t, x + 26, 162, 20, '#666c94', 500);
       k.box(x + 26, 204, 256, 18, '#eceefa', 9); k.box(x + 26, 204, 256 * v, 18, c, 9);
     });
     k.box(272, 292, 600, 468, '#fff', 20); k.text('Attendance this week', 300, 340, 24, '#1c2250', 700, H);
     ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].forEach((d, i) => { const h = [250, 282, 226, 300, 268][i], x = 312 + i * 110; k.box(x, 690 - h, 68, h, i === 3 ? '#ffc84a' : '#5a66d8', 14); k.text(d, x + 34, 730, 18, '#666c94', 500, B, 'center'); });
     k.box(894, 292, 346, 468, '#fff', 20); k.text('Today', 922, 340, 24, '#1c2250', 700, H);
-    [['Maths', '#5a66d8'], ['Science', '#12a36d'], ['English', '#f08a2c'], ['Sports', '#dc4f7c'], ['Art', '#ffc84a']].forEach(([t, c], i) => { const y = 366 + i * 76; k.box(922, y, 290, 62, '#f5f6fc', 14); k.box(922, y, 8, 62, c, 4); k.text(t, 950, y + 39, 21, '#1c2250', 600); });
+    [['Maths', '#5a66d8'], ['Science', '#12a36d'], ['English', '#8a56e2'], ['Sports', '#dc4f7c'], ['Art', '#ffc84a']].forEach(([t, c], i) => { const y = 366 + i * 76; k.box(922, y, 290, 62, '#f5f6fc', 14); k.box(922, y, 8, 62, c, 4); k.text(t, 950, y + 39, 21, '#1c2250', 600); });
   },
   property(g) {
     const k = kit(g);
@@ -67,16 +67,16 @@ export const draw = {
       k.box(x + w * .16, y + h * .36, w * .44, h * .46, wall); k.box(x + w * .5, y + h * .5, w * .34, h * .32, '#fff'); k.box(x + w * .12, y + h * .31, w * .52, h * .06, roof); k.box(x + w * .47, y + h * .46, w * .41, h * .05, roof);
       [0, 1].forEach((i) => k.box(x + w * (.21 + i * .14), y + h * .44, w * .09, h * .15, '#ffdf9c', 3)); k.box(x + w * .56, y + h * .58, w * .2, h * .18, '#8fc0dd', 3);
     });
-    k.box(0, 0, 1280, 800, '#fbf8f3'); nav(k, 'Homes', '#c2512b', ['Buy', 'Rent', 'Projects', 'Visit'], 'Book a visit');
-    house(48, 104, 1184, 400, k.grad(0, 104, 0, 504, '#5b9fd0', '#f7d3a6'), '#f4ede2', '#7c3a22');
+    k.box(0, 0, 1280, 800, '#f6f8fc'); nav(k, 'Homes', '#3a5bd9', ['Buy', 'Rent', 'Projects', 'Visit'], 'Book a visit');
+    house(48, 104, 1184, 400, k.grad(0, 104, 0, 504, '#5b9fd0', '#cfe6f5'), '#f4ede2', '#3b4660');
     k.text('Find a home that fits.', 92, 184, 60, '#fff', 700, H);
-    k.box(92, 420, 700, 124, '#fff', 24); ['Area', 'Bedrooms', 'Budget'].forEach((t, i) => { k.text(t, 124 + i * 166, 468, 18, '#8c7f74'); k.text(['Any', '2 or more', 'Any'][i], 124 + i * 166, 504, 22, '#2e211a', 600); }); k.pill('Search', 632, 454, 134, 58, '#c2512b', '#fff', 21);
-    [['#bfe0ee', '#e8d6bd', '#50392e'], ['#f6d9b8', '#fff', '#365a6e'], ['#c9e3c6', '#efe2d0', '#8a3d2a'], ['#d9d3ee', '#f8efe4', '#3c4a70']].forEach((c, i) => { const x = 48 + i * 301; house(x, 574, 281, 150, ...c); k.text(['Garden villa', 'City flat', 'Family house', 'Lake view'][i], x + 4, 764, 22, '#2e211a', 600); });
+    k.box(92, 420, 700, 124, '#fff', 24); ['Area', 'Bedrooms', 'Budget'].forEach((t, i) => { k.text(t, 124 + i * 166, 468, 18, '#7d8798'); k.text(['Any', '2 or more', 'Any'][i], 124 + i * 166, 504, 22, '#161f33', 600); }); k.pill('Search', 632, 454, 134, 58, '#3a5bd9', '#fff', 21);
+    [['#bfe0ee', '#e8d6bd', '#50392e'], ['#cfe0f7', '#fff', '#365a6e'], ['#c9e3c6', '#efe2d0', '#4a5a86'], ['#d9d3ee', '#f8efe4', '#3c4a70']].forEach((c, i) => { const x = 48 + i * 301; house(x, 574, 281, 150, ...c); k.text(['Garden villa', 'City flat', 'Family house', 'Lake view'][i], x + 4, 764, 22, '#161f33', 600); });
   },
   leads(g) {
     const k = kit(g);
-    k.box(0, 0, 1280, 800, '#14102b'); k.dot(58, 54, 16, '#ff7a59'); k.text('Lead Flow', 88, 64, 28, '#fff', 700, H); k.pill('Add enquiry', 1062, 30, 178, 52, '#ff7a59', '#23102a', 19);
-    [['New', '#ff7a59', 4], ['Contacted', '#ffc84a', 3], ['Quoted', '#6fa8ff', 3], ['Won', '#3fdca0', 2]].forEach(([t, c, n], i) => {
+    k.box(0, 0, 1280, 800, '#14102b'); k.dot(58, 54, 16, '#ff6fa8'); k.text('Lead Flow', 88, 64, 28, '#fff', 700, H); k.pill('Add enquiry', 1062, 30, 178, 52, '#ff6fa8', '#23102a', 19);
+    [['New', '#ff6fa8', 4], ['Contacted', '#ffc84a', 3], ['Quoted', '#6fa8ff', 3], ['Won', '#3fdca0', 2]].forEach(([t, c, n], i) => {
       const x = 40 + i * 304; k.box(x, 116, 288, 644, '#1f1940', 22); k.dot(x + 32, 156, 9, c); k.text(t, x + 52, 164, 23, '#fff', 600);
       for (let j = 0; j < n; j++) { const y = 192 + j * 138; k.box(x + 16, y, 256, 122, '#2c2458', 16); k.box(x + 16, y, 7, 122, c, 4); k.text(['Website', 'Mobile app', 'Automation', 'Redesign', 'Support', 'SEO'][(i * 2 + j) % 6], x + 42, y + 42, 21, '#fff', 600); k.text(['From website form', 'From WhatsApp', 'From phone call'][(i + j) % 3], x + 42, y + 72, 17, '#a9a0d6'); k.box(x + 42, y + 92, 130, 8, '#463c80', 4); k.box(x + 42, y + 92, 40 + i * 30, 8, c, 4); }
     });
@@ -94,19 +94,19 @@ export const draw = {
     const k = kit(g);
     const plate = (x, y, r, a, b, c) => { k.dot(x + r * .05, y + r * .1, r * 1.02, 'rgba(0,0,0,.28)'); k.dot(x, y, r, '#fbf4e8'); k.dot(x, y, r * .8, '#efe3cf'); k.dot(x, y, r * .68, a); for (let i = 0; i < 9; i++) { const q = i * .7 + r, d = r * (.2 + (i % 3) * .17); k.dot(x + Math.cos(q) * d, y + Math.sin(q) * d, r * .13, i % 2 ? b : c); } };
     k.box(0, 0, 1280, 800, '#1d3b2a'); k.box(0, 0, 1280, 800, k.grad(0, 0, 1280, 800, '#17402b', '#0f2c1e'));
-    k.dot(66, 52, 15, '#ffb53d'); k.text('Family Table', 94, 61, 26, '#fff', 700, H); ['Menu', 'Our story', 'Visit'].forEach((t, i) => k.text(t, 640 + i * 124, 59, 19, '#c4dccd')); k.pill('Book a table', 1050, 28, 176, 50, '#ffb53d', '#1d2b14', 19);
-    k.text('Good food,', 56, 250, 92, '#fff', 700, H); k.text('long evenings.', 56, 350, 92, '#ffb53d', 700, H);
-    k.text('Book your table in under a minute.', 60, 412, 25, '#c4dccd'); k.pill('Book a table', 56, 448, 214, 64, '#ffb53d', '#1d2b14', 21); k.line(290, 448, 180, 64, '#6d9680', 32); k.text('See the menu', 380, 487, 20, '#fff', 600, B, 'center');
-    plate(1010, 330, 230, '#d8552f', '#ffcf5c', '#5c9a45');
-    ['Starters', 'Mains', 'Desserts', 'Drinks'].forEach((t, i) => { const x = 56 + i * 296; k.box(x, 618, 272, 134, '#264b37', 22); plate(x + 66, 685, 44, ['#e7a13c', '#c8452c', '#8a4c33', '#4f9b8f'][i], '#fff1c7', '#6ba552'); k.text(t, x + 128, 693, 23, '#fff', 600); });
+    k.dot(66, 52, 15, '#d8f26e'); k.text('Family Table', 94, 61, 26, '#fff', 700, H); ['Menu', 'Our story', 'Visit'].forEach((t, i) => k.text(t, 640 + i * 124, 59, 19, '#c4dccd')); k.pill('Book a table', 1050, 28, 176, 50, '#d8f26e', '#1d2b14', 19);
+    k.text('Good food,', 56, 250, 92, '#fff', 700, H); k.text('long evenings.', 56, 350, 92, '#d8f26e', 700, H);
+    k.text('Book your table in under a minute.', 60, 412, 25, '#c4dccd'); k.pill('Book a table', 56, 448, 214, 64, '#d8f26e', '#1d2b14', 21); k.line(290, 448, 180, 64, '#6d9680', 32); k.text('See the menu', 380, 487, 20, '#fff', 600, B, 'center');
+    plate(1010, 330, 230, '#c23b3b', '#ffcf5c', '#5c9a45');
+    ['Starters', 'Mains', 'Desserts', 'Drinks'].forEach((t, i) => { const x = 56 + i * 296; k.box(x, 618, 272, 134, '#264b37', 22); plate(x + 66, 685, 44, ['#e3c94a', '#c8452c', '#8a4c33', '#4f9b8f'][i], '#fff1c7', '#6ba552'); k.text(t, x + 128, 693, 23, '#fff', 600); });
   },
   phone(g) {
     const k = kit(g);
-    k.box(0, 0, 600, 1240, '#fff7ef'); k.box(0, 0, 600, 470, k.grad(0, 0, 600, 470, '#ff8a1f', '#ff5f45')); k.text('Hello!', 48, 170, 34, '#ffe6cf', 500); k.text('What do you', 48, 236, 56, '#fff', 700, H); k.text('need today?', 48, 300, 56, '#fff', 700, H);
-    k.box(40, 360, 520, 92, '#fff', 28); k.dot(92, 406, 14, '#ff8a1f'); k.text('Search services', 126, 416, 28, '#a08e80');
-    [['Book', '#3f74e0'], ['Orders', '#12a36d'], ['Pay', '#8a56e2'], ['Support', '#dc4f7c']].forEach(([t, c], i) => { const x = 40 + (i % 2) * 270, y = 500 + Math.floor(i / 2) * 220; k.box(x, y, 250, 200, '#fff', 32); k.box(x + 28, y + 28, 72, 72, c, 22); k.dot(x + 64, y + 64, 14, '#fff'); k.text(t, x + 28, y + 158, 32, '#33241a', 700, H); });
-    k.box(40, 950, 520, 150, '#33241a', 32); k.text('Next booking', 76, 1010, 26, '#cdbcae'); k.text('Friday, 5:30', 76, 1058, 38, '#fff', 700, H); k.dot(490, 1025, 34, '#ff8a1f');
-    k.box(200, 1196, 200, 10, '#d9c8b8', 5);
+    k.box(0, 0, 600, 1240, '#f4f7ff'); k.box(0, 0, 600, 470, k.grad(0, 0, 600, 470, '#2b6be0', '#7b4dff')); k.text('Hello!', 48, 170, 34, '#dbe6ff', 500); k.text('What do you', 48, 236, 56, '#fff', 700, H); k.text('need today?', 48, 300, 56, '#fff', 700, H);
+    k.box(40, 360, 520, 92, '#fff', 28); k.dot(92, 406, 14, '#2b6be0'); k.text('Search services', 126, 416, 28, '#8a93a8');
+    [['Book', '#3f74e0'], ['Orders', '#12a36d'], ['Pay', '#8a56e2'], ['Support', '#dc4f7c']].forEach(([t, c], i) => { const x = 40 + (i % 2) * 270, y = 500 + Math.floor(i / 2) * 220; k.box(x, y, 250, 200, '#fff', 32); k.box(x + 28, y + 28, 72, 72, c, 22); k.dot(x + 64, y + 64, 14, '#fff'); k.text(t, x + 28, y + 158, 32, '#141c33', 700, H); });
+    k.box(40, 950, 520, 150, '#141c33', 32); k.text('Next booking', 76, 1010, 26, '#a9b5d0'); k.text('Friday, 5:30', 76, 1058, 38, '#fff', 700, H); k.dot(490, 1025, 34, '#2b6be0');
+    k.box(200, 1196, 200, 10, '#c8d0e2', 5);
   }
 };
 

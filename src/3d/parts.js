@@ -16,6 +16,16 @@ const TOP = [['M', 4, 5], ['L', 330, 5], ['C', 405, 5, 462, 62, 462, 137], ['C',
 const RIBBON = [['M', 4, 120], ['L', 412, 276], ['C', 470, 297, 510, 350, 510, 418], ['C', 510, 482, 480, 540, 440, 576], ['C', 430, 585, 420, 580, 424, 566], ['C', 427, 558, 427, 552, 427, 545], ['C', 427, 505, 400, 470, 360, 455], ['L', 85, 350], ['C', 35, 331, 4, 290, 4, 245]];
 const BOTTOM = [['M', 178, 387], ['L', 360, 455], ['C', 400, 470, 427, 505, 427, 545], ['C', 428, 565, 426, 580, 418, 595], ['C', 390, 612, 355, 621, 325, 621], ['L', 4, 621], ['L', 4, 525], ['C', 4, 480, 35, 440, 85, 423]];
 
+/* A flat picture of the logo, used to place the cubes: white pieces in red, ribbon in green */
+export function drawLogo(g, w, h, unit) {
+  g.translate(w / 2, h / 2);
+  [[TOP, '#f00'], [BOTTOM, '#f00'], [RIBBON, '#0f0']].forEach(([cmds, fill]) => {
+    g.beginPath();
+    cmds.forEach(([c, ...p]) => { const q = p.map((v, i) => (i % 2 ? -Y(v) : X(v)) / unit); if (c === 'M') g.moveTo(...q); else if (c === 'L') g.lineTo(...q); else g.bezierCurveTo(...q); });
+    g.closePath(); g.fillStyle = fill; g.fill();
+  });
+}
+
 function solid(cmds, depth, material) {
   const bevel = 0.05;
   const g = new ExtrudeGeometry(outline(cmds), { depth: depth - bevel * 2, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel - 0.008, bevelSegments: 5, curveSegments: 40 });
@@ -33,7 +43,7 @@ function studio(renderer) {
   box('#ffffff', 9, [5, 3, .1], [-3, 6, 4]);
   box('#dbe8ff', 5, [1.2, 7, .1], [7, 1, 2]);
   box('#5b95e3', 6, [6, 2, .1], [-6, -1, -4]);
-  box('#ff8a1f', 7, [4, .8, .1], [3, -6, 2]);
+  box('#2f6bff', 9, [4, .8, .1], [3, -6, 2]);
   box('#2a3444', 1, [14, 14, .1], [0, 0, 10]);
   const p = new PMREMGenerator(renderer);
   const env = p.fromScene(s, 0.02).texture;
@@ -44,7 +54,7 @@ function studio(renderer) {
 export function light(scene, renderer) {
   scene.environment = studio(renderer);
   const key = new DirectionalLight('#ffffff', 2.4); key.position.set(-3, 3, 8); scene.add(key);
-  const warm = new DirectionalLight('#ff8a1f', 2.2); warm.position.set(4, -5, 1.5); scene.add(warm);
+  const warm = new DirectionalLight('#3d7bff', 3); warm.position.set(4, -5, 1.5); scene.add(warm);
 }
 
 export function logo() {
