@@ -1,7 +1,9 @@
 /* 3D for the Benzo site. The home page gets the scroll story; inner pages get the logo on its own.
    Source file. The site serves the bundled copy in assets/js/mark3d.js; see README "3D" to rebuild it. */
-import { WebGLRenderer, Scene, PerspectiveCamera, NeutralToneMapping } from 'three';
-import { light, logo, pose } from './parts.js';
+import { Group } from 'three';
+import { logo, pose } from './parts.js';
+import { stage } from './stage.js';
+import { silk, dust } from './silk.js';
 import { story } from './story.js';
 import { makeLaptop, makePhone, makeWall, tex, wipe, clamp } from './devices.js';
 import { paint, fontsReady } from './screens.js';
@@ -36,33 +38,47 @@ function subject(name, refresh) {
 }
 
 function badge(host) {
-  const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
-  renderer.toneMapping = NeutralToneMapping;
-  const canvas = renderer.domElement;
-  canvas.setAttribute('aria-hidden', 'true');
-  host.appendChild(canvas);
-  const scene = new Scene(), camera = new PerspectiveCamera(30, 1, .1, 50);
-  light(scene, renderer);
-  const item = subject(host.dataset.show || 'logo', () => { draw(); wake(); }), group = item.group;
+  const S = stage(host, { glow: true }), { scene, camera, canvas } = S;
+  const phone = innerWidth < 768, cloth = silk(phone), specks = dust(phone ? 60 : 160);
+  scene.add(cloth.group, specks.mesh);
+  const item = host.dataset.show === 'silk' ? { group: new Group(), yaw: 0, y: 0, set() {} } : subject(host.dataset.show || 'logo', () => { draw(); wake(); }), group = item.group;
   group.position.y = item.y; scene.add(group);
 
   const now = { open: still ? 0 : 1.05, yaw: item.yaw - (still ? 0 : 1.3), pitch: .14 }, to = { open: 0, yaw: item.yaw, pitch: .14 };
-  let scroll = 0, px = 0, py = 0, drag = null, turn = 0, raf = 0, last = 0;
-  const draw = () => { item.set(now.open); group.rotation.set(now.pitch, now.yaw, group.rotation.z); renderer.render(scene, camera); };
+  let scroll = 0, px = 0, py = 0, drag = null, turn = 0, raf = 0, last = 0, time = 3, seen = true;
+  const draw = () => {
+    item.set(now.open); group.rotation.set(now.pitch, now.yaw + Math.sin(time * .5) * .16, group.rotation.z);
+    scene.environmentRotation.set(0, time * .22, 0);
+    cloth.set(time, scroll * .8, .8); cloth.group.position.set(1.5, .2 + scroll, -.6); cloth.group.rotation.z = .12;
+    specks.u.uTime.value = time; specks.u.uFlow.value = scroll; specks.u.uPx.value = canvas.height / 900;
+    S.render();
+  };
   function frame(t) {
     raf = 0;
-    const dt = Math.min(.05, (t - last) / 1000); last = t;
+    const real = (t - last) / 1000, dt = Math.min(.05, real); last = t; S.pace(real); time += dt;
     to.open = scroll * .5; to.yaw = item.yaw + px * .4 + scroll + turn; to.pitch = .14 + py * .2;
-    let moving = false;
-    for (const k in now) { now[k] += (to[k] - now[k]) * (1 - Math.exp(-dt * (k === 'open' ? 2.4 : 4))); if (Math.abs(to[k] - now[k]) > .001) moving = true; }
-    draw(); if (moving) wake();
+    for (const k in now) now[k] += (to[k] - now[k]) * (1 - Math.exp(-dt * (k === 'open' ? 2.4 : 4)));
+    draw(); wake();
   }
-  function wake() { if (!raf && !still) raf = requestAnimationFrame(frame); }
+  function wake() { if (!raf && !still && seen && !document.hidden && !paused) raf = requestAnimationFrame(frame); }
+  let paused = false;
   new ResizeObserver(() => {
-    const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75)); renderer.setSize(w, h, false);
-    camera.aspect = w / h; camera.position.z = item.wide ? 10.2 / camera.aspect : Math.max(9.8, 8.8 / camera.aspect); camera.updateProjectionMatrix(); draw(); wake();
+    const f = S.fit(); if (!f) return;
+    const wide = f.w >= 1100;
+    group.visible = wide;
+    camera.position.z = item.wide ? Math.max(10.5, 9.4 * 1.6 / camera.aspect * 1.3) : 11.8;
+    camera.setViewOffset(f.w, f.h, wide ? -Math.min(400, f.w * .28) : 0, 0, f.w, f.h);
+    camera.updateProjectionMatrix(); draw(); wake();
   }).observe(host);
+  const resume = () => { last = performance.now(); wake(); };
+  new IntersectionObserver((en) => { seen = en[en.length - 1].isIntersecting; if (seen) resume(); }).observe(host);
+  document.addEventListener('visibilitychange', resume);
+  if (!still) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'mark3d__pause'; b.setAttribute('aria-label', 'Pause animation');
+    b.addEventListener('click', () => { paused = !paused; b.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation'); b.classList.toggle('is-paused', paused); resume(); });
+    host.appendChild(b);
+  }
   const area = host.closest('section');
   addEventListener('scroll', () => { scroll = Math.min(1, scrollY / (area.offsetTop + area.offsetHeight)); if (scroll < 1) wake(); }, { passive: true });
   area.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; wake(); });
@@ -75,6 +91,6 @@ function badge(host) {
 document.querySelectorAll('[data-mark3d]').forEach((host) => {
   try { (host.dataset.mark3d === 'story' && !still ? story : badge)(host); } catch (e) {
     host.classList.add('is-flat');
-    const s = host.closest('.story'); if (s) s.classList.remove('is-live');
+    const s = host.closest('.story'); if (s) s.classList.remove('is-live'); document.body.classList.remove('has-scene');
   }
 });

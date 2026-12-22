@@ -1,44 +1,43 @@
-/* The home page scene. Scrolling moves through five moments:
-   0 the logo, 1 Build (laptop and phone arrive), 2 Improve (an old site becomes a new one),
-   3 Fix (a broken screen snaps together), 4 Scale (the finished products circle the logo). */
-import { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, Vector2, Vector3, Raycaster, Plane, NeutralToneMapping, Quaternion, Euler } from 'three';
+/* The home page scene. It stays behind the whole page. Scrolling moves through:
+   0 the logo, 1 Build, 2 Improve, 3 Fix, 4 Scale, then 5 quiet silk behind the remaining sections. */
+import { Group, Mesh, Vector3, Quaternion, Euler } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { light } from './parts.js';
-import { cubeLogo } from './cubes.js';
+import { logo, pose } from './parts.js';
+import { stage } from './stage.js';
+import { silk, dust } from './silk.js';
 import { clamp, ease, mix, tex, face, slab, makeLaptop, makePhone, makeWall, wipe } from './devices.js';
 import { paint, fontsReady } from './screens.js';
 
-/* One row per moment. Objects travel in from outside the frame rather than fading. */
+/* One column per moment. Objects travel in from outside the frame rather than fading. */
 const KEYS = {
-  scatter: [0, 1, 1, 1, 0], logoY: [0, 0, 0, 0, .42], logoS: [1.12, 1.1, 1.1, 1.1, .62], logoYaw: [-.5, 0, 0, 0, 5.78],
-  lapX: [-1, -.15, 0, 7.5, 9], lapY: [-5.2, -.92, -.92, -.6, -2], lapYaw: [-1.3, -.42, .3, 1.3, 1.3], lid: [0, 1, 1, 1, 1],
-  phoneX: [5.5, 1.75, 5.5, 7, 7], phoneY: [-1.5, -.45, .6, 1, 1], phoneYaw: [-2.4, -.34, 1.5, 1.5, 1.5],
-  wallX: [-9, -8.5, -8, 0, 0], burst: [1, 1, 1, 0, 0], ring: [0, 0, 0, 0, 1]
+  logoX: [0, -.6, 0, 0, 0, 0], logoY: [.12, .5, 0, 0, .5, 6], logoZ: [0, 12.5, 14, -16, 0, 0], logoS: [1.24, 1.2, 1, 1, .66, .6], logoOpen: [0, 1.7, 1.7, 0, 0, 0], logoYaw: [-.5, .5, .5, 0, 5.78, 7],
+  lapX: [-1, -.12, 0, 8.5, 9, 9], lapY: [-6, -.86, -.86, -.6, -2, -2], lapYaw: [-1.6, -.45, .34, 1.4, 1.4, 1.4], lid: [0, 1, 1, 1, 1, 1],
+  phoneX: [6.5, 1.5, 6.5, 7, 7, 7], phoneY: [-1.5, -.28, .8, 1, 1, 1], phoneYaw: [-3.4, -.36, 2, 2, 2, 2],
+  wallX: [-9, -9, -9, 0, 0, 0], burst: [1, 1, 1, 0, 0, 0], ring: [0, 0, 0, 0, 1, 1], ringY: [0, 0, 0, 0, 0, 7],
+  floor: [1, 1, 1, 1, .6, 0], silkY: [.2, .5, .2, .3, .7, .2], silkZ: [0, -1, -1, -1.4, -1.6, 1], glow: [1, .62, .62, .55, .55, .36]
 };
-const at = (name, p) => { const k = KEYS[name], i = Math.min(3, Math.floor(p)); return mix(k[i], k[i + 1], p - i); };
+const LAST = 5;
+const at = (name, p) => { const k = KEYS[name], i = Math.min(LAST - 1, Math.floor(p)); return mix(k[i], k[i + 1], p - i); };
 
 export function story(host) {
-  const root = host.closest('.story');
-  const panels = Array.from(root.querySelectorAll('.story__panel'));
-  const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.toneMapping = NeutralToneMapping;
-  const canvas = renderer.domElement;
-  canvas.setAttribute('aria-hidden', 'true');
-  host.appendChild(canvas);
+  const root = host.closest('.story'), panels = Array.from(root.querySelectorAll('.story__panel'));
+  const phoneSize = innerWidth < 768;
+  const S = stage(host, { floor: !phoneSize, glow: true }), { scene, camera, canvas } = S;
+  const world = new Group(); scene.add(world);
+  const cloth = silk(phoneSize), specks = dust(phoneSize ? 140 : 340);
+  scene.add(cloth.group, specks.mesh);
 
-  const scene = new Scene(), camera = new PerspectiveCamera(30, 1, .1, 60), world = new Group();
-  scene.add(world);
-  light(scene, renderer);
-
-  const cubes = cubeLogo(innerWidth < 768);
-  world.add(cubes.mesh);
+  const mark = logo(); world.add(mark.group);
   const lapCanvas = paint('clinic'), lapCtx = lapCanvas.getContext('2d'), lapTex = tex(lapCanvas), phoneTex = tex(paint('phone')), wallTex = tex(paint('property'));
   const lap = makeLaptop(lapTex), laptop = lap.group, phone = makePhone(phoneTex).group, broken = makeWall(wallTex), wall = broken.group;
   world.add(laptop, phone, wall);
 
   /* Finished products circling the logo; the wall above takes slot 0 */
-  const ring = new Group(), RAD = 2.5, SLOTS = 6, cardTex = ['restaurant', 'school', 'clinic', 'leads', 'restaurant'].map((n) => tex(paint(n)));
-  const slots = cardTex.map((map) => { const g = new Group(), s = 1.75, f = face(s, s / 1.6, .06, map), e = new Mesh(new RoundedBoxGeometry(s + .04, s / 1.6 + .04, .05, 2, .02), slab); f.position.z = .028; const r = f.clone(); r.rotation.y = Math.PI; r.position.z = -.028; g.add(e, f, r); ring.add(g); return g; });
+  const ring = new Group(), RAD = 2.6, SLOTS = 6, cardTex = ['restaurant', 'school', 'clinic', 'leads', 'restaurant'].map((n) => tex(paint(n)));
+  const slots = cardTex.map((map) => {
+    const g = new Group(), s = 1.9, f = face(s, s / 1.6, .06, map), e = new Mesh(new RoundedBoxGeometry(s + .04, s / 1.6 + .04, .05, 2, .02), slab);
+    f.position.z = .028; const r = f.clone(); r.rotation.y = Math.PI; r.position.z = -.028; g.add(e, f, r); ring.add(g); return g;
+  });
   world.add(ring);
 
   /* Laptop screen: clinic site in "Build", then the old site wiped into the new one in "Improve" */
@@ -52,126 +51,117 @@ export function story(host) {
     lapTex.needsUpdate = true;
   }
 
-  let p = 0, goal = 0, px = 0, py = 0, mx = 0, my = 0, spin = 0, turn = 0, drag = null, time = 0, intro = 1;
-  let paused = false, visible = true, raf = 0, last = 0, ratio = Math.min(devicePixelRatio || 1, 1.75), slow = 0, wide = true, dist = 11;
+  let p = 0, goal = 0, px = 0, py = 0, mx = 0, my = 0, spin = 0, turn = 0, drag = null, time = 0, intro = 1, travel = 0, travelTo = 0, wide = true, dist = 10;
+  let paused = false, raf = 0, last = 0;
 
   function measure() {
     const mid = innerHeight / 2, c = panels.map((n) => { const r = n.getBoundingClientRect(); return r.top + r.height / 2; });
+    c.push(c[c.length - 1] + innerHeight * .95);
     let v = 0;
     for (let i = 0; i < c.length - 1; i++) if (mid > c[i]) v = i + clamp((mid - c[i]) / (c[i + 1] - c[i]));
-    const i = Math.floor(v); goal = Math.min(4, i + ease((v - i - .2) / .6));
+    const i = Math.floor(v); goal = Math.min(LAST, i + ease((v - i - .2) / .6)); travelTo = scrollY / innerHeight;
     const on = Math.round(goal);
     panels.forEach((n, j) => n.classList.toggle('is-on', j === on));
   }
 
-  /* where the mouse points on the logo, in the logo's own space */
-  const ray = new Raycaster(), flat = new Plane(), hit = new Vector3(), ndc = new Vector2(), normal = new Vector3();
-  let hover = 0, hoverTo = 0;
-  function aim() {
-    hover += (hoverTo - hover) * .12;
-    const m = cubes.mesh; m.updateMatrixWorld(); camera.updateMatrixWorld();
-    ray.setFromCamera(ndc, camera);
-    flat.setFromNormalAndCoplanarPoint(normal.set(0, 0, 1).transformDirection(m.matrixWorld), m.position);
-    if (ray.ray.intersectPlane(flat, hit)) { m.worldToLocal(hit); cubes.u.uMouse.value.set(hit.x, hit.y, hover); }
-  }
-
   const q = new Quaternion(), e = new Euler(), v3 = new Vector3();
   function draw() {
-    const bob = Math.sin(time * .9), sway = Math.sin(time * .6);
+    const bob = Math.sin(time * .9), sway = Math.sin(time * .5), small = wide ? 0 : clamp(1 - p), between = Math.sin((p % 1) * Math.PI);
     screen(p);
-    const small = wide ? 0 : clamp(1 - p); /* on phones the headline sits right under the logo */
-    const logoMesh = cubes.mesh, scatter = clamp(at('scatter', p) + intro);
-    logoMesh.position.set(0, at('logoY', p) + bob * .04 + small * .62, 0);
-    logoMesh.scale.setScalar(at('logoS', p) * (1 - small * .36));
-    logoMesh.rotation.set((.12 + my * .16) * (1 - scatter), at('logoYaw', p) + (sway * .16 + mx * .3 + turn) * (1 - scatter) + mx * .06, 0);
-    cubes.u.uScatter.value = scatter; cubes.u.uTime.value = time; cubes.u.uFlow.value = p * .55 + intro * .8;
-    cubes.u.uQuiet.value = intro > 0 ? 0 : 1 - ease(Math.sin((p % 1) * Math.PI) * 1.6);
-    aim();
 
-    /* the camera pushes in and rolls a little between scenes */
-    const between = Math.sin((p % 1) * Math.PI);
-    camera.position.set(mx * .25, my * -.18, dist - between * 1.4); camera.rotation.set(0, 0, Math.sin(p * Math.PI * 2) * .035);
+    /* the studio lights glide over the polished surfaces */
+    scene.environmentRotation.set(0, time * .22 + p * 1.4, 0);
+    cloth.set(time, travel * .34 + intro * .9, at('glow', p) * (wide ? 1 : .8) * (1 - intro * .75));
+    cloth.group.position.set(mx * -.35, at('silkY', p) + my * .15, at('silkZ', p) + between * (p < 4 ? 3.1 : 1)); cloth.group.rotation.set(0, mx * .05, -.16 + p * .09);
+    specks.u.uTime.value = time; specks.u.uFlow.value = travel * .35; specks.u.uPx.value = canvas.height / 900;
 
-    laptop.position.set(at('lapX', p), at('lapY', p) + bob * .03, 0);
-    laptop.rotation.set(.2 + my * .06, at('lapYaw', p) + sway * .04 + mx * .12, 0);
+    const depth = at('logoZ', p), z = depth > 0 ? depth * dist / 10.6 : depth; /* always flies past the camera, however far back it stands */
+    mark.group.position.set(at('logoX', p), at('logoY', p) + bob * .05 + small * .25, z + intro * -5);
+    mark.group.scale.setScalar(at('logoS', p) * (1 - small * .34));
+    mark.group.rotation.set(.08 + my * .2, at('logoYaw', p) + sway * .34 + mx * .4 + turn - intro * 3.4, 0);
+    pose(mark.pieces, at('logoOpen', p) + intro * 1.5);
+    mark.group.visible = z < dist - 1 && z > -14 && p < 4.95;
+
+    laptop.position.set(at('lapX', p), at('lapY', p) + bob * .02, 0);
+    laptop.rotation.set(.12 + my * .05, at('lapYaw', p) + sway * .06 + mx * .14, 0);
     lap.open((at('lid', p) - .35) / .65);
     laptop.visible = p > .02 && p < 2.98;
 
     phone.position.set(at('phoneX', p), at('phoneY', p) - bob * .06, 1.3);
-    phone.rotation.set(.06 + my * .08, at('phoneYaw', p) + mx * .16 - sway * .05, .05);
+    phone.rotation.set(.05 + my * .08, at('phoneYaw', p) + mx * .18 - sway * .08, .05);
     phone.visible = p > .02 && p < 2;
 
-    const r = at('ring', p), rot = time * .16 * r + r * 1.6 + turn, burst = at('burst', p);
-    const place = (g, i, amount, size) => {
+    const r = at('ring', p), rot = time * .18 * r + r * 1.6 + turn, burst = at('burst', p), up = at('ringY', p);
+    const place = (g, i, amount, s) => {
       const a = i / SLOTS * Math.PI * 2 + rot;
-      g.position.set(Math.sin(a) * RAD, 0, Math.cos(a) * RAD).multiplyScalar(amount); g.rotation.set(0, a, 0); g.scale.setScalar(Math.max(.001, size));
+      g.position.set(Math.sin(a) * RAD, 0, Math.cos(a) * RAD).multiplyScalar(amount); g.rotation.set(0, a, 0); g.scale.setScalar(Math.max(.001, s));
     };
-    ring.rotation.x = .3 * r + my * .06; ring.position.y = -.45 * r; ring.visible = r > .01;
+    ring.rotation.x = .24 * r + my * .06; ring.position.y = -.36 * r + up; ring.visible = r > .01 && p < 4.95;
     slots.forEach((g, i) => { const k = ease((r - i * .07) / .6); place(g, i + 1, .3 + .7 * k, k); });
-
-    /* the wall eases from centre stage into slot 0 */
     place(wall, 0, 1, 1);
     v3.copy(wall.position).applyEuler(ring.rotation).add(ring.position); q.setFromEuler(ring.rotation).multiply(wall.quaternion);
-    e.set(.08 + my * .08, -.3 + sway * .05 + mx * .16, 0);
+    e.set(.04 + my * .08, -.34 + sway * .07 + mx * .18, 0);
     wall.quaternion.setFromEuler(e).slerp(q, r);
-    wall.position.set(at('wallX', p), .05 + bob * .04, 0).lerp(v3, r);
-    wall.scale.setScalar(mix(1.1, .455, r));
-    wall.visible = p > 2.02;
+    wall.position.set(at('wallX', p), .16 + bob * .04, 0).lerp(v3, r);
+    wall.scale.setScalar(mix(1.12, .49, r));
+    wall.visible = p > 2.02 && p < 4.95;
     broken.burst(burst);
-    renderer.render(scene, camera);
+
+    if (S.mirror) { S.mirror.material.uniforms.uShow.value = at('floor', p); S.mirror.visible = p < 4.9; }
+    camera.position.set(mx * .3, .35 + my * -.2, dist - between * 1.3); camera.rotation.set(-.035, mx * .015, Math.sin(p * Math.PI * 2) * .03);
+    S.render();
   }
 
   function frame(now) {
     raf = 0;
     const real = (now - last) / 1000, dt = Math.min(.05, real); last = now;
-    if (real < .5) { slow = real > .028 ? slow + 1 : Math.max(0, slow - 2); if (slow > 30 && ratio > .8) { ratio = Math.max(.8, ratio * .8); slow = 0; fit(); } }
+    S.pace(real);
     const k = (s) => 1 - Math.exp(-dt * s);
     if (!paused) time += dt;
-    p += (goal - p) * k(7); mx += (px - mx) * k(4); my += (py - my) * k(4); intro = Math.max(0, intro - dt / 2.4); turn += (spin - turn) * k(8);
+    p += (goal - p) * k(6); travel += (travelTo - travel) * k(4); mx += (px - mx) * k(3); my += (py - my) * k(3); intro += (0 - intro) * k(1.9); turn += (spin - turn) * k(8);
     draw();
-    if (!paused || Math.abs(goal - p) > .001 || Math.abs(spin - turn) > .001 || intro > 0) wake();
+    if (!paused || Math.abs(goal - p) > .001 || Math.abs(travelTo - travel) > .002 || Math.abs(spin - turn) > .001 || intro > .002) wake();
   }
-  function wake() { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame); }
+  function wake() { if (!raf && !document.hidden) raf = requestAnimationFrame(frame); }
   const resume = () => { last = performance.now(); wake(); };
 
   function fit() {
-    const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
-    renderer.setPixelRatio(ratio); renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    wide = w >= 1024;
+    const f = S.fit(); if (!f) return;
+    wide = f.w >= 1024;
     /* leave room for the words: on the left on wide screens, underneath on narrow ones */
-    camera.setViewOffset(w, h, wide ? -w * .215 : 0, wide ? h * .01 : h * .235, w, h);
-    dist = wide ? Math.max(11, 17.5 / camera.aspect) : Math.max(14, 9.6 / camera.aspect);
+    camera.setViewOffset(f.w, f.h, wide ? -f.w * .215 : 0, wide ? 0 : f.h * .15, f.w, f.h);
+    dist = wide ? Math.max(10.6, 17.2 / camera.aspect) : Math.max(13, 9.2 / camera.aspect);
     camera.updateProjectionMatrix();
     measure(); draw(); wake();
   }
 
   addEventListener('scroll', () => { measure(); wake(); }, { passive: true });
-  root.addEventListener('pointermove', (ev) => {
+  addEventListener('pointermove', (ev) => {
     if (drag !== null) { spin = drag.from + (ev.clientX - drag.x) * .01; wake(); return; }
-    if (ev.pointerType === 'mouse') { px = ev.clientX / innerWidth * 2 - 1; py = ev.clientY / innerHeight * 2 - 1; }
-    const r = canvas.getBoundingClientRect(); ndc.set((ev.clientX - r.left) / r.width * 2 - 1, 1 - (ev.clientY - r.top) / r.height * 2); hoverTo = 1; wake();
-  });
-  root.addEventListener('pointerleave', () => { hoverTo = 0; });
+    if (ev.pointerType === 'mouse') { px = ev.clientX / innerWidth * 2 - 1; py = ev.clientY / innerHeight * 2 - 1; wake(); }
+  }, { passive: true });
   canvas.addEventListener('pointerdown', (ev) => { drag = { x: ev.clientX, from: spin }; canvas.setPointerCapture(ev.pointerId); });
-  const drop = () => { if (drag) { drag = null; const full = Math.round(spin / (Math.PI * 2)) * Math.PI * 2; turn -= full; spin = 0; wake(); } };
+  const drop = () => { if (drag) { drag = null; turn -= Math.round(spin / (Math.PI * 2)) * Math.PI * 2; spin = 0; wake(); } };
   canvas.addEventListener('pointerup', drop); canvas.addEventListener('pointercancel', drop);
 
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'mark3d__pause'; b.setAttribute('aria-label', 'Pause animation');
   b.addEventListener('click', () => { paused = !paused; b.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation'); b.classList.toggle('is-paused', paused); resume(); });
-  host.appendChild(b);
+  b.classList.add('mark3d__pause--page'); document.body.appendChild(b);
 
   new ResizeObserver(fit).observe(host);
-  new IntersectionObserver((en) => { visible = en[en.length - 1].isIntersecting; if (visible) resume(); }).observe(host);
   document.addEventListener('visibilitychange', resume);
-
-  /* Redraw the screens once the web fonts are in */
   fontsReady().then(() => {
     load();
     [[phoneTex, 'phone'], [wallTex, 'property'], [cardTex[0], 'restaurant'], [cardTex[1], 'school'], [cardTex[2], 'clinic'], [cardTex[3], 'leads'], [cardTex[4], 'restaurant']].forEach(([t, n]) => { t.image = paint(n); t.needsUpdate = true; });
-    wake();
+    warm(); wake();
   });
-  fit();
+  /* Draw everything once, unseen, so nothing stutters the first time it scrolls into view */
+  function warm() {
+    const back = [];
+    world.traverse((o) => { back.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; });
+    S.render(); back.forEach(([o, v, c]) => { o.visible = v; o.frustumCulled = c; });
+  }
+  fit(); warm(); draw();
   requestAnimationFrame(() => host.classList.add('is-ready'));
 }

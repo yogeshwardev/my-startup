@@ -10,7 +10,7 @@ export const ease = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
 export const mix = (a, b, t) => a + (b - a) * t;
 export const tex = (c) => { const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 8; return t; };
 
-const metal = new MeshPhysicalMaterial({ color: '#c3c9d4', metalness: .85, roughness: .32 });
+const metal = new MeshPhysicalMaterial({ color: '#aeb6c6', metalness: 1, roughness: .26 });
 const black = new MeshStandardMaterial({ color: '#0a0b0e', roughness: .45, metalness: .2 });
 export const slab = new MeshStandardMaterial({ color: '#1b2030', roughness: .5 });
 
@@ -37,7 +37,9 @@ export function makeLaptop(map) {
   const shell = new Mesh(new RoundedBoxGeometry(3.5, 2.26, .07, 4, .034), metal); shell.position.set(0, 1.13, 0);
   const bezel = new Mesh(new ShapeGeometry(rounded(3.44, 2.2, .06), 8), black); bezel.position.set(0, 1.13, .037);
   const screen = face(3.28, 2.05, .03, map); screen.position.set(0, 1.14, .04);
-  lid.add(shell, bezel, screen); lid.position.set(0, .06, -1.12); group.add(lid);
+  /* a sheet of glass, so the studio lights slide across the screen */
+  const glass = new Mesh(new PlaneGeometry(3.28, 2.05), new MeshPhysicalMaterial({ color: '#000', metalness: 0, roughness: .08, clearcoat: 1, transparent: true, opacity: .16 })); glass.position.set(0, 1.14, .043);
+  lid.add(shell, bezel, screen, glass); lid.position.set(0, .06, -1.12); group.add(lid);
   return { group, open(v) { lid.rotation.x = mix(Math.PI / 2 - .02, -.2, ease(v)); } };
 }
 

@@ -53,8 +53,8 @@
 
   /* 3D logo: loaded after the page itself, on inner pages only where there is room for it */
   var ver = $('script[src*="main.js"]').src.split('?')[1] || '';
-  if (window.matchMedia('(min-width: 1100px)').matches) {
-    var ph = $('.page-hero:not(.dep-hero)');
+  {
+    var ph = $('.page-hero');
     if (ph) {
       var spot = d.createElement('div');
       spot.className = 'mark3d page-hero__mark'; spot.setAttribute('data-mark3d', 'once');
@@ -64,24 +64,24 @@
         '/services/seo/': 'laptop:property', '/services/local-business-seo/': 'laptop:restaurant', '/services/performance-optimization/': 'laptop:restaurant', '/services/maintenance/': 'laptop:school',
         '/work/clinic-appointment-desk/': 'laptop:clinic', '/work/school-management-suite/': 'laptop:school', '/work/property-enquiry-desk/': 'laptop:property', '/work/lead-flow/': 'laptop:leads',
         '/website-development-chennai/': 'laptop:restaurant', '/website-development-tamil-nadu/': 'laptop:clinic', '/software-development-chennai/': 'laptop:school', '/app-development-chennai/': 'phone'
-      }[window.location.pathname] || 'logo';
+      }[window.location.pathname] || (ph.classList.contains('dep-hero') ? 'silk' : 'logo');
       spot.setAttribute('data-show', show);
-      if (/laptop|wall/.test(show)) spot.classList.add('page-hero__mark--wide');
+      if (show === 'silk') ph.classList.add('page-hero--silk');
       ph.classList.add('page-hero--3d');
-      $('.container', ph).appendChild(spot);
+      ph.insertBefore(spot, ph.firstChild);
     }
   }
   var tale = $('.story');
   if (tale && !calm) {
     var gl = null;
     try { gl = d.createElement('canvas').getContext('webgl2'); } catch (e) { /* no WebGL: keep the plain layout */ }
-    if (gl) tale.classList.add('is-live');
+    if (gl) { tale.classList.add('is-live'); d.body.classList.add('has-scene'); }
   }
   if ($('[data-mark3d]')) {
     var load3d = function () {
       var s = d.createElement('script');
       s.src = '/assets/js/mark3d.js?' + ver;
-      s.onerror = function () { $$('[data-mark3d]').forEach(function (h) { h.classList.add('is-flat'); }); if (tale) tale.classList.remove('is-live'); };
+      s.onerror = function () { $$('[data-mark3d]').forEach(function (h) { h.classList.add('is-flat'); }); if (tale) tale.classList.remove('is-live'); d.body.classList.remove('has-scene'); };
       d.body.appendChild(s);
     };
     if (d.readyState === 'complete') load3d(); else window.addEventListener('load', load3d);
