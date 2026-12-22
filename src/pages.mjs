@@ -67,7 +67,7 @@ const serviceCards = (list, opts = {}) => cards(list.map((s) => ({ icon: s.icon,
   const faqSec = section(sectionHead({ title: 'Common questions' }) + faqBlock(faqs.general), { id: 'faq', cls: 'home-faq' });
 
   const contact = section(`<div class="split split--wide">
-    <div>${sectionHead({ title: 'Let’s Discuss Your Project', intro: 'Tell us about your idea or your problem. We will reply with advice and a clear next step.' })}${contactCards()}</div>
+    <div>${sectionHead({ title: 'Let’s Discuss Your Project', intro: 'Tell us about your idea or your problem. We will reply with advice and a clear next step.' })}${contactCards()}<div class="mark3d contact__mark" data-mark3d="once" data-show="logo" aria-hidden="true"></div></div>
     <div class="panel panel--form">${enquiryForm({ id: 'enquiry-home' })}</div></div>`, { tone: 'soft', id: 'contact' });
 
   add('/', page({

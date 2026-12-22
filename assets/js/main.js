@@ -52,7 +52,7 @@
 
   /* 3D logo: loaded after the page itself, on inner pages only where there is room for it */
   var ver = $('script[src*="main.js"]').src.split('?')[1] || '';
-  if (window.matchMedia('(min-width: 1100px)').matches) {
+  {
     var ph = $('.page-hero:not(.dep-hero)');
     if (ph) {
       var spot = d.createElement('div');
@@ -83,6 +83,47 @@
       d.body.appendChild(s);
     };
     if (d.readyState === 'complete') load3d(); else window.addEventListener('load', load3d);
+  }
+
+  /* Neighbouring items arrive one after another */
+  $$('.grid, .steps, .home-industries, .pipe').forEach(function (g) {
+    $$('.reveal, li, .pipe__item', g).forEach(function (el, i) { el.style.setProperty('--wait', (i % 6) * 90 + 'ms'); });
+  });
+
+  if (!calm) {
+    $$('.home-industries, .pipe').forEach(function (el) { el.classList.add('reveal', 'reveal--rows'); });
+
+    /* Product screens stand up as they scroll in; the project steps fill in as you read down them */
+    var shots = $$('.project__visual, .case-visual'), steps = $('.home-process .steps'), stepList = $$('.home-process .step'), queued = false;
+    var onScroll = function () {
+      queued = false;
+      var vh = window.innerHeight;
+      shots.forEach(function (el) {
+        var r = el.parentNode.getBoundingClientRect();
+        if (r.bottom > -200 && r.top < vh + 300) el.style.setProperty('--s', Math.max(0, Math.min(1, (r.top - vh * .3) / (vh * .7))).toFixed(3));
+      });
+      if (steps) {
+        var b = steps.getBoundingClientRect(), line = vh * .62;
+        steps.style.setProperty('--p', Math.max(0, Math.min(1, (line - b.top) / b.height)).toFixed(4));
+        stepList.forEach(function (s) { s.classList.toggle('is-done', s.getBoundingClientRect().top < line); });
+      }
+    };
+    var ask = function () { if (!queued) { queued = true; requestAnimationFrame(onScroll); } };
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    onScroll();
+
+    /* Project screens lean towards the mouse */
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      $$('.project').forEach(function (el) {
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 14).toFixed(2) + 'deg');
+          el.style.setProperty('--rx', ((.5 - (e.clientY - r.top) / r.height) * 10).toFixed(2) + 'deg');
+        });
+        el.addEventListener('pointerleave', function () { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
+      });
+    }
   }
 
   /* Scroll reveal */

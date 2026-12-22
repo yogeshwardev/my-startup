@@ -1119,3 +1119,44 @@ a:hover .card__more, a.card__more:hover, .story__links a:hover { text-decoration
   .panel--form { padding: 22px 18px; } .faq__a { padding-right: 0; } .faq__item summary { font-size: 18px; }
   .flow__item { display: block; padding: 18px 0; }
 }
+
+/* ============ Motion and 3D through the rest of the site ============ */
+.page-hero__mark .mark3d__pause { right: 24px; bottom: 24px; }
+@media (max-width: 1099px) {
+  .page-hero--3d { flex-direction: column; align-items: stretch; min-height: 0; padding-bottom: 0; }
+  .page-hero--3d .page-hero__text { max-width: 720px; }
+  .page-hero__mark { position: relative; inset: auto; order: 2; height: clamp(280px, 56vw, 460px); margin-top: 12px; }
+  .page-hero__mark::after { background: linear-gradient(#000, transparent 18%, transparent 80%, #000); }
+  .page-hero__mark .mark3d__pause { right: 16px; bottom: 16px; }
+}
+.contact__mark { position: relative; height: 380px; margin-top: 40px; }
+.contact__mark canvas { left: 0; top: 0; width: 100%; height: 100%; }
+.contact__mark::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 60px 40px #000; }
+.contact__mark .mark3d__pause { z-index: 1; }
+@media (max-width: 767px) { .contact__mark { height: 280px; margin-top: 16px; } }
+
+.js .reveal { transform: translateY(44px); transition: opacity .7s ease var(--wait, 0ms), transform .9s cubic-bezier(.16, 1, .3, 1) var(--wait, 0ms); }
+.js .reveal.is-visible { transform: none; }
+.js .reveal--rows, .js .reveal--rows.is-visible { opacity: 1; transform: none; }
+.reveal--rows > li, .reveal--rows > .pipe__item { opacity: 0; transform: translateY(28px); transition: opacity .6s ease var(--wait, 0ms), transform .8s cubic-bezier(.16, 1, .3, 1) var(--wait, 0ms); }
+.reveal--rows.is-visible > * { opacity: 1; transform: none; }
+
+/* the outer frame follows the scroll, the picture follows the mouse */
+.project__visual, .case-visual > .mock { transform: perspective(1200px) rotateX(calc(var(--s, 0) * 48deg)) scale(calc(1 - var(--s, 0) * .1)); transform-origin: 50% 100%; }
+.project { perspective: 1100px; }
+.project__visual { overflow: visible; background: none; }
+.project__visual .mock, .project:hover .mock { border-radius: 4px; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s ease-out; }
+.project__visual { perspective: 1100px; }
+
+/* project steps: a line runs down as you read, and each step lights up */
+.js .home-process .steps { position: relative; }
+.js .home-process .steps::before { content: ""; position: absolute; left: 0; top: -1px; width: 2px; height: 100%; background: #fff; transform: scaleY(var(--p, 0)); transform-origin: 50% 0; }
+.js .home-process .step { padding-left: 28px; }
+.js .home-process .step h3, .js .home-process .step p, .js .home-process .step .step__n { transition: opacity .5s ease, transform .6s cubic-bezier(.16, 1, .3, 1); }
+.js .home-process .step:not(.is-done) :is(h3, p, .step__n) { opacity: .78; }
+.js .home-process .step:not(.is-done) h3 { transform: translateX(-14px); }
+@media (max-width: 767px) { .js .home-process .step { padding-left: 18px; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal, .js .reveal.is-visible { transform: none; opacity: 1; }
+  .js .home-process .steps::before { content: none; } .js .home-process .step:not(.is-done) :is(h3, p, .step__n) { opacity: 1; transform: none; }
+}

@@ -36,43 +36,48 @@ function subject(name, refresh) {
   return { group, yaw: -.45, y: .3, look: .25, set: () => pose(pieces, 0) };
 }
 
+/* One object on the studio floor: beside the page title, or in the contact section. It sways slowly, follows the mouse, turns as you scroll and can be dragged. */
 function badge(host) {
-  const S = stage(host, { floor: true }), { scene, camera, canvas } = S;
+  const beside = () => host.classList.contains('page-hero__mark') && innerWidth >= 1100;
+  const S = stage(host, { floor: true, centre: !beside() }), { scene, camera, canvas } = S;
   const item = subject(host.dataset.show || 'logo', () => { draw(); wake(); }), group = item.group;
   group.position.y = item.y; scene.add(group);
-
-  const now = { open: still ? 0 : 1.05, yaw: item.yaw - (still ? 0 : .5), pitch: 0 }, to = { open: 0, yaw: item.yaw, pitch: 0 };
-  let dist = 11, scroll = 0, px = 0, drag = null, turn = 0, raf = 0, last = 0, seen = true;
-  const draw = () => {
-    item.set(now.open); group.rotation.set(now.pitch, now.yaw, group.rotation.z);
-    scene.environmentRotation.set(0, px * .25, 0);
-    camera.position.set(0, 1.5, dist); camera.lookAt(0, item.look, 0);
+  const now = { open: still ? 0 : 1.05, yaw: item.yaw - (still ? 0 : 2.4), lift: 1.5 }, to = { open: 0, yaw: item.yaw, lift: 1.5 };
+  let dist = 11, px = 0, py = 0, drag = null, turn = 0, raf = 0, last = 0, time = 0, seen = false, paused = false, moved = 0;
+  function draw() {
+    item.set(now.open); group.rotation.y = now.yaw + Math.sin(time * .7) * .22;
+    scene.environmentRotation.set(0, px * .25 + Math.sin(time * .5) * .2, 0);
+    camera.position.set(0, now.lift, dist); camera.lookAt(0, item.look, 0);
     S.render();
-  };
+  }
   function frame(t) {
     raf = 0;
-    const real = (t - last) / 1000, dt = Math.min(.05, real); last = t; S.pace(real);
-    to.open = 0; to.yaw = item.yaw + px * .12 + scroll * .5 + turn; to.pitch = 0;
-    for (const k in now) now[k] += (to[k] - now[k]) * (1 - Math.exp(-dt * (k === 'open' ? 2.4 : 4)));
-    draw();
-    for (const k in now) if (Math.abs(to[k] - now[k]) > .0006) { wake(); break; }
+    const real = (t - last) / 1000, dt = Math.min(.05, real); last = t; S.pace(real); time += dt;
+    to.yaw = item.yaw + px * .3 + moved * 2.4 + turn; to.lift = 1.5 - py * .5;
+    for (const k in now) now[k] += (to[k] - now[k]) * (1 - Math.exp(-dt * (k === 'open' ? 1.9 : 3.4)));
+    draw(); wake();
   }
-  function wake() { if (!raf && !still && seen && !document.hidden) raf = requestAnimationFrame(frame); }
+  function wake() { if (!raf && !still && !paused && seen && !document.hidden) raf = requestAnimationFrame(frame); }
+  const resume = () => { last = performance.now(); wake(); };
+  const track = () => { const r = host.getBoundingClientRect(); moved = beside() ? Math.min(1, scrollY / (r.height + 200)) : clamp((innerHeight * .5 - r.top - r.height / 2) / innerHeight + .5) - .5; };
   new ResizeObserver(() => {
     const f = S.fit(); if (!f) return;
-    dist = Math.max(item.wide ? 10.4 : 10.8, 16.5 / camera.aspect);
-    camera.setViewOffset(f.w, f.h, -Math.min(400, f.w * .25), 0, f.w, f.h);
-    camera.updateProjectionMatrix(); draw(); wake();
+    if (beside()) { dist = Math.max(item.wide ? 10.4 : 10.8, 16.5 / camera.aspect); camera.setViewOffset(f.w, f.h, -Math.min(400, f.w * .25), 0, f.w, f.h); } else { dist = Math.max(item.wide ? 8.8 / camera.aspect : 4.6 / camera.aspect, 6.6); camera.clearViewOffset(); }
+    camera.updateProjectionMatrix(); track(); draw(); wake();
   }).observe(host);
-  const resume = () => { last = performance.now(); wake(); };
   new IntersectionObserver((en) => { seen = en[en.length - 1].isIntersecting; if (seen) resume(); }).observe(host);
   document.addEventListener('visibilitychange', resume);
-  const area = host.closest('section');
-  addEventListener('scroll', () => { scroll = Math.min(1, scrollY / (area.offsetTop + area.offsetHeight)); if (scroll < 1) wake(); }, { passive: true });
-  area.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; px = e.clientX / innerWidth * 2 - 1; wake(); });
+  if (!still) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'mark3d__pause'; b.setAttribute('aria-label', 'Pause animation');
+    b.addEventListener('click', () => { paused = !paused; b.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation'); b.classList.toggle('is-paused', paused); resume(); });
+    host.appendChild(b);
+  }
+  addEventListener('scroll', track, { passive: true });
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
   canvas.addEventListener('pointerdown', (e) => { drag = e.clientX; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', (e) => { if (drag !== null) { turn = (e.clientX - drag) * .011; wake(); } });
-  ['pointerup', 'pointercancel'].forEach((n) => canvas.addEventListener(n, () => { drag = null; now.yaw -= Math.round(turn / 6.2832) * 6.2832; turn = 0; wake(); }));
+  canvas.addEventListener('pointermove', (e) => { if (drag !== null) turn = (e.clientX - drag) * .011; });
+  ['pointerup', 'pointercancel'].forEach((n) => canvas.addEventListener(n, () => { drag = null; now.yaw -= Math.round(turn / 6.2832) * 6.2832; turn = 0; }));
   requestAnimationFrame(() => host.classList.add('is-ready'));
 }
 

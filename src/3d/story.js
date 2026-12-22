@@ -9,9 +9,9 @@ import { paint, fontsReady } from './screens.js';
 
 /* One column per moment. Objects travel in from outside the frame rather than fading. */
 const KEYS = {
-  logoZ: [-16, -16, -16, -16, 0], logoYaw: [-2, -2, -2, -2, -.45],
-  lapX: [0, -.35, 0, 9, 9], lapYaw: [-.42, .34, -.34, -1.2, -1.2],
-  phoneX: [7, 1.75, 7, 7, 7], phoneYaw: [-2.4, -.3, 2, 2, 2],
+  logoZ: [-16, -16, -16, -16, 0], logoYaw: [-7, -7, -7, -7, -.45],
+  lapX: [0, -.35, 0, 9, 9], lapYaw: [-.42, .36, 5.94, 4.4, 4.4],
+  phoneX: [7, 1.75, 7, 7, 7], phoneYaw: [-6.6, -.3, 3, 3, 3],
   wallX: [-9, -9, -9, 0, 0], burst: [1, 1, 1, 0, 0], ring: [0, 0, 0, 0, 1]
 };
 const LAST = 4;
@@ -20,7 +20,7 @@ const at = (name, p) => { const k = KEYS[name], i = Math.min(LAST - 1, Math.floo
 export function story(host) {
   const root = host.closest('.story'), panels = Array.from(root.querySelectorAll('.story__panel'));
   const phoneSize = innerWidth < 768;
-  const S = stage(host, { floor: !phoneSize }), { scene, camera, canvas } = S;
+  const S = stage(host, { floor: !phoneSize, centre: innerWidth < 1024 }), { scene, camera, canvas } = S;
   const world = new Group(); scene.add(world);
   const mark = logo(); world.add(mark.group);
   const lapCanvas = paint('clinic'), lapCtx = lapCanvas.getContext('2d'), lapTex = tex(lapCanvas), phoneTex = tex(paint('phone')), wallTex = tex(paint('property'));
@@ -33,13 +33,18 @@ export function story(host) {
   world.add(next);
 
   /* Laptop screen: clinic site in "Build", then the old site wiped into the new one in "Improve" */
+  const REEL = ['clinic', 'school', 'restaurant', 'leads', 'property'], HOLD = 3.4;
   let shots = {}, shown = '';
-  const load = () => { shots = { a: paint('clinic'), old: paint('oldsite'), neu: paint('restaurant') }; shown = ''; };
+  const load = () => { shots = { reel: REEL.map(paint), old: paint('oldsite'), neu: paint('restaurant') }; shown = ''; };
   load();
+  /* Hero and "Build": the screen runs through the demo products. "Improve": an old site is wiped into its new version. */
   function screen(p) {
-    const old = p > 1.3, w = old ? Math.round(clamp((p - 1.55) / .38) * 160) / 160 : -1, id = old + ':' + w;
+    const old = p > 1.5, t = Math.max(0, time - 1.5) / HOLD, n = Math.floor(t);
+    const w = Math.round((old ? clamp((p - 1.68) / .27) : ease((t - n - .74) / .26)) * 160) / 160, id = old + ':' + n + ':' + w;
     if (id === shown) return; shown = id;
-    if (old) wipe(lapCtx, shots.old, shots.neu, w); else lapCtx.drawImage(shots.a, 0, 0);
+    if (old) wipe(lapCtx, shots.old, shots.neu, w);
+    else if (w > 0) wipe(lapCtx, shots.reel[n % REEL.length], shots.reel[(n + 1) % REEL.length], w);
+    else lapCtx.drawImage(shots.reel[n % REEL.length], 0, 0);
     lapTex.needsUpdate = true;
   }
 
@@ -56,33 +61,33 @@ export function story(host) {
   }
 
   function draw() {
-    const sway = Math.sin(time * .45), between = Math.sin((p % 1) * Math.PI);
+    const sway = Math.sin(time * .7), between = Math.sin((p % 1) * Math.PI);
     screen(p);
     scene.environmentRotation.set(0, mx * .25 + sway * .12, 0);
 
     const z = at('logoZ', p);
     mark.group.position.set(0, FLOOR + .74, z + .9); mark.group.scale.setScalar(.45);
-    mark.group.rotation.set(0, at('logoYaw', p) + sway * .12 + mx * .2 + turn, 0);
+    mark.group.rotation.set(0, at('logoYaw', p) + sway * .4 + mx * .3 + turn, 0);
     pose(mark.pieces, 0);
     mark.group.visible = z > -14;
 
     laptop.position.set(at('lapX', p), FLOOR + .07, 0);
-    laptop.rotation.set(0, at('lapYaw', p) + sway * .025 + mx * .08 + (p < 2 ? turn : 0), 0);
-    lap.open(clamp(1 - intro * 1.05));
+    laptop.rotation.set(0, at('lapYaw', p) + sway * .13 + mx * .16 - intro * 1.6 + (p < 2 ? turn : 0), 0);
+    lap.open(clamp(1 - intro * 1.05) * (p > 1 && p < 2 ? 1 - .93 * between ** 2 : 1)); /* closes, turns right round, opens on the next site */
     laptop.visible = p < 2.98;
 
     phone.position.set(at('phoneX', p), FLOOR + 1.02, 1.15);
-    phone.rotation.set(-.06, at('phoneYaw', p) + mx * .1, 0);
+    phone.rotation.set(-.06, at('phoneYaw', p) + mx * .2 - sway * .16, 0);
     phone.visible = p > .02 && p < 2;
 
     const r = at('ring', p), size = mix(1.12, .8, r), tall = (o) => FLOOR + .02 + o * 1.05;
     wall.position.set(at('wallX', p) - 1.85 * r, tall(mix(1.29, size, r)), -1.3 * r);
-    wall.rotation.set(0, mix(-.34, .42, r) + sway * .025 + mx * .1, 0);
+    wall.rotation.set(0, mix(-.34, .42, r) + sway * .1 + mx * .16, 0);
     wall.scale.setScalar(size); wall.visible = p > 2.02;
     broken.burst(at('burst', p));
-    next.position.set(1.85 + (1 - r) * 7, tall(.8), -1.3); next.rotation.set(0, -.42 + sway * .025 + mx * .1, 0); next.scale.setScalar(.8); next.visible = r > .01;
+    next.position.set(1.85 + (1 - r) * 7, tall(.8), -1.3); next.rotation.set(0, -.42 + sway * .1 + mx * .16, 0); next.scale.setScalar(.8); next.visible = r > .01;
 
-    camera.position.set(mx * .15, 1.5 + my * -.12, dist - between * .5); camera.lookAt(mx * .05, .28, 0);
+    camera.position.set(mx * .35, 1.5 + my * -.3, dist - between * 1.1); camera.lookAt(mx * .05, .28, 0);
     S.render();
   }
 
@@ -92,7 +97,7 @@ export function story(host) {
     S.pace(real);
     const k = (s) => 1 - Math.exp(-dt * s);
     if (!paused) time += dt;
-    p += (goal - p) * k(5); mx += (px - mx) * k(3); my += (py - my) * k(3); intro += (0 - intro) * k(2.8); turn += (spin - turn) * k(8);
+    p += (goal - p) * k(5); mx += (px - mx) * k(3); my += (py - my) * k(3); intro += (0 - intro) * k(2.1); turn += (spin - turn) * k(8);
     draw();
     if (!paused || Math.abs(goal - p) > .001 || Math.abs(spin - turn) > .001 || intro > .002) wake();
   }

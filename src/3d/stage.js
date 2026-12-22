@@ -20,25 +20,25 @@ const MIRROR = {
 export const FLOOR = -1;
 
 /* A dark studio wall: a soft pool of grey light behind the subject, black at the edges so it meets the page */
-function backdrop() {
+function backdrop(cx) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 320;
   const g = c.getContext('2d'), d = g.createImageData(512, 320);
   for (let y = 0, i = 0; y < 320; y++) for (let x = 0; x < 512; x++, i += 4) {
-    const r = Math.hypot((x / 512 - .7) / .5, (y / 320 - .42) / .55), v = Math.max(0, 1 - r) ** 1.6 * 34 + Math.random();
+    const r = Math.hypot((x / 512 - cx) / .5, (y / 320 - .42) / .55), v = Math.max(0, 1 - r) ** 1.6 * 34 + Math.random();
     d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255;
   }
   g.putImageData(d, 0, 0);
   const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; return t;
 }
 
-export function stage(host, { floor = false } = {}) {
+export function stage(host, { floor = false, centre = false } = {}) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.toneMapping = NeutralToneMapping;
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-hidden', 'true');
   host.appendChild(canvas);
   const scene = new Scene(), camera = new PerspectiveCamera(30, 1, .1, 60);
-  scene.background = backdrop();
+  scene.background = backdrop(centre ? .5 : .7);
   light(scene, renderer);
 
   let mirror = null, ratio = Math.min(devicePixelRatio || 1, 2), slow = 0, w = 1, h = 1;
