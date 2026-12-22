@@ -33,8 +33,7 @@ const serviceCards = (list, opts = {}) => cards(list.map((s) => ({ icon: s.icon,
       <div class="btn-row">${btn('Start a Project', '/contact/')}${btn('Get a Free Consultation', '/contact/?topic=consultation', 'secondary')}</div>
       <ul class="hero__trust"><li>${icon('check')}Free first conversation</li><li>${icon('check')}Plain-language advice</li><li>${icon('check')}No obligation</li></ul>
     </div>
-    <div class="hero__visual">${mock('hero')}
-    </div>
+    <div class="hero__visual hero__visual--3d mark3d" data-mark3d="cycle"><noscript><img src="/assets/img/logo-mark-light.png" alt="" width="515" height="625"></noscript></div>
   </div>
 </section>
 <section class="promise"><div class="container"><ul class="promise__list">

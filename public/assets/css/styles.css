@@ -813,3 +813,52 @@ h1, h2, h3, h4 { letter-spacing: -0.022em; font-weight: 650; }
   .dep-cta .btn-row { align-items: stretch; }
   .dep-cta .link-light { justify-content: center; padding: 12px; }
 }
+
+/* ============ Black, 3D and motion ============ */
+:root { --navy: #000; --bg: #000; --soft: #060709; --surface: #0c0e12; }
+.topbar, .footer { background: #000; }
+.header { background: rgba(0, 0, 0, .88); }
+.section--dark { background: #000; }
+.hero, .page-hero { background: #000; }
+.hero::before, .hero::after { content: none; }
+.cta-band { background: #000; border-top: 1px solid var(--line); }
+@media (max-width: 1023px) { .header { background: #000; } }
+
+/* 3D logo */
+.mark3d canvas { position: absolute; left: -8%; top: -10%; width: 116%; height: 120%; opacity: 0; transition: opacity .7s ease; cursor: grab; touch-action: pan-y; }
+.mark3d canvas:active { cursor: grabbing; }
+.mark3d.is-ready canvas { opacity: 1; }
+.mark3d.is-flat { background: url("/assets/img/logo-mark-light.png") center / auto 62% no-repeat; }
+.hero__visual--3d { height: clamp(440px, 46vw, 600px); animation: none; }
+@media (min-width: 1024px) { .hero__visual--3d { align-self: start; } }
+.hero__visual--3d noscript img { display: block; height: 62%; width: auto; margin: 15% auto 0; }
+.mark3d__pause { position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 50%; background: #000; cursor: pointer; color: var(--ink-2); }
+.mark3d__pause::before { content: ""; display: block; width: 10px; height: 12px; margin: auto; border: solid currentColor; border-width: 0 3px; }
+.mark3d__pause.is-paused::before { width: 0; height: 0; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent currentColor; transform: translateX(1px); }
+.mark3d__pause:hover { border-color: var(--accent-light); color: #fff; }
+
+/* the word being acted out */
+.hero h1 span, .hero h1 .accent { background: none; color: #fff; transition: color .5s ease; }
+.hero__text { position: relative; z-index: 1; }
+.hero h1 span.is-on { color: var(--accent); }
+
+.page-hero--3d .container { position: relative; }
+.page-hero--3d .page-hero__text { max-width: min(680px, 60%); position: relative; z-index: 1; }
+.page-hero__mark { position: absolute; right: -20px; top: 50%; width: 340px; height: 360px; margin-top: -152px; }
+
+/* cards swing up from the page, then lean with the mouse */
+.js .reveal { transform: perspective(1000px) translateY(46px) rotateX(-22deg); transform-origin: 50% 0; transition: opacity .7s ease var(--wait, 0ms), transform .9s cubic-bezier(.16, 1, .3, 1) var(--wait, 0ms), border-color .2s; }
+.js .reveal.is-visible { transform: none; }
+.tilt { position: relative; }
+.js .tilt.is-tilting { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-origin: 50% 50%; transition: transform .12s linear, border-color .2s; }
+.tilt::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 50%), rgba(156, 192, 240, .13), transparent 70%); }
+.tilt.is-tilting::before { opacity: 1; }
+
+/* project screens stand at an angle and face you on hover */
+.project__visual { background: #0a0d13; overflow: hidden; }
+.project__visual .mock { transform: perspective(1100px) rotateX(16deg) rotateY(-15deg) scale(1.02); transform-origin: 50% 100%; filter: brightness(1.45); transition: transform .8s cubic-bezier(.16, 1, .3, 1); box-shadow: 0 0 0 1px var(--line-strong); }
+.project:hover .mock, .project:focus-visible .mock { transform: perspective(1100px) scale(.98); }
+
+@media (max-width: 1023px) { .hero__visual--3d { height: 420px; } .hero__inner { gap: 20px; } }
+@media (max-width: 767px) { .hero__visual--3d { height: 340px; } }
+@media (prefers-reduced-motion: reduce) { .js .reveal, .js .reveal.is-visible { transform: none; opacity: 1; } }

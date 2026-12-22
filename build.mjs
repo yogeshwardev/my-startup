@@ -1,10 +1,10 @@
-import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync, readdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, cpSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { pages } from './src/pages.mjs';
 import { site, placeholders } from './src/config.mjs';
 
 const OUT = 'public';
-rmSync(OUT, { recursive: true, force: true });
+// Files are overwritten in place. If you remove or rename a page, delete its old folder in public/ yourself.
 mkdirSync(OUT, { recursive: true });
 cpSync('assets', join(OUT, 'assets'), { recursive: true });
 

@@ -31,6 +31,12 @@ Deploy by uploading the contents of `public/` to any static host (Netlify, Cloud
 
 Replace `assets/img/og-image.png` (1200×630) if you want a different social-share preview.
 
+## 3D logo
+
+The hero logo is drawn by `src/3d/mark3d.js` (three.js). The site serves the bundled copy, `assets/js/mark3d.js`, so a normal `node build.mjs` needs nothing extra. After editing the source, rebuild it with `src/3d/bundle.mjs` (instructions at the top of that file).
+
+When CSS or JS changes, also change `assetVersion` in `src/config.mjs`.
+
 ## Notes
 - Privacy Policy and Terms are sensible starting drafts, not legal advice — have a lawyer review them.
 - New location pages must carry genuinely local content; do not clone one with a swapped place name.

@@ -185,7 +185,7 @@ ${articleMeta}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/css/styles.css?v=${site.lastUpdated}">
+<link rel="stylesheet" href="/assets/css/styles.css?v=${site.assetVersion}">
 ${ld}
 </head>
 <body>
@@ -195,7 +195,7 @@ ${crumbs.length ? breadcrumbNav(crumbs) : ''}
 ${body}
 </main>
 ${footer()}
-<script src="/assets/js/main.js?v=${site.lastUpdated}" defer></script>
+<script src="/assets/js/main.js?v=${site.assetVersion}" defer></script>
 </body>
 </html>`;
 }

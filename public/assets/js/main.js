@@ -47,6 +47,53 @@
     if (e.key === 'Escape') { closeMenus(); closeNav(); }
   });
 
+  /* Motion: skipped entirely when the visitor asks for reduced motion */
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* 3D logo: loaded after the page itself, on inner pages only where there is room for it */
+  var ver = $('script[src*="main.js"]').src.split('?')[1] || '';
+  if (window.matchMedia('(min-width: 1100px)').matches) {
+    var ph = $('.page-hero:not(.dep-hero)');
+    if (ph) {
+      var spot = d.createElement('div');
+      spot.className = 'mark3d page-hero__mark'; spot.setAttribute('data-mark3d', 'once');
+      ph.classList.add('page-hero--3d');
+      $('.container', ph).appendChild(spot);
+    }
+  }
+  if ($('[data-mark3d]')) {
+    var load3d = function () {
+      var s = d.createElement('script');
+      s.src = '/assets/js/mark3d.js?' + ver;
+      s.onerror = function () { $$('[data-mark3d]').forEach(function (h) { h.classList.add('is-flat'); }); };
+      d.body.appendChild(s);
+    };
+    if (d.readyState === 'complete') load3d(); else window.addEventListener('load', load3d);
+  }
+
+  /* Neighbouring cards turn into place one after another */
+  $$('.grid, .steps').forEach(function (g) {
+    $$('.reveal', g).forEach(function (el, i) { el.style.setProperty('--wait', (i % 5) * 80 + 'ms'); });
+  });
+
+  /* Cards lean towards the mouse */
+  if (mouse && !calm) {
+    $$('.card--link, .project, .article-card, .engage__item, .plan').forEach(function (el) {
+      el.classList.add('tilt');
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.classList.add('is-tilting');
+        el.style.setProperty('--ry', ((x - .5) * 11).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', ((.5 - y) * 11).toFixed(2) + 'deg');
+        el.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+        el.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+      });
+      el.addEventListener('pointerleave', function () { el.classList.remove('is-tilting'); });
+    });
+  }
+
   /* Scroll reveal */
   var items = $$('.reveal');
   if ('IntersectionObserver' in window && items.length) {

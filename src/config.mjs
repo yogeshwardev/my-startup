@@ -24,7 +24,9 @@ export const site = {
   // Add real client quotes here (with permission) and a testimonials section appears automatically.
   // Shape: { quote: '…', name: '…', role: '…', company: '…' }
   testimonials: [],
-  lastUpdated: '2026-10-12'
+  lastUpdated: '2026-10-12',
+  // Change whenever CSS or JS changes, so browsers fetch the new files.
+  assetVersion: '2026-12-22'
 };
 
 export const placeholders = () => {
